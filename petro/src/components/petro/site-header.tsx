@@ -196,7 +196,7 @@ function MenuDropdown({ nav, onClose }: { nav: NavItem[]; onClose: () => void })
           href="/#videos"
           onClick={onClose}
         >
-          ویدئو
+          ویدیو
         </a>
         <a
           className="border-b border-[#f0f1f3] py-2.5 text-[14px] font-bold text-[#141618] transition-colors hover:text-[#990108]"
@@ -210,12 +210,17 @@ function MenuDropdown({ nav, onClose }: { nav: NavItem[]; onClose: () => void })
   );
 }
 
-function DesktopHeader({ nav, market }: { nav: NavItem[]; market: MarketItem[] | null }) {
+function DesktopHeader({ nav }: { nav: NavItem[] }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const navLinks = [
+    ...nav.slice(0, 4).map((item) => [item.label, item.href] as const),
+    ["ویدیو", "/#videos"] as const,
+    ["عکس", "/#photos"] as const,
+  ];
   return (
     <header className="relative">
       <div className="bg-[#c93035] text-white">
-        <div className="mx-auto flex h-[88px] items-center justify-between px-7">
+        <div className="mx-auto flex h-[88px] max-w-[1280px] items-center justify-between px-7">
           <button
             aria-label="منو"
             className="grid size-11 place-items-center"
@@ -233,59 +238,20 @@ function DesktopHeader({ nav, market }: { nav: NavItem[]; market: MarketItem[] |
       </div>
       {menuOpen && <MenuDropdown nav={nav} onClose={() => setMenuOpen(false)} />}
       <nav className="border-b border-[#cbced4] bg-white" aria-label="دسته‌بندی‌ها">
-        <div className="mx-auto flex h-[52px] items-center justify-center gap-10 px-7 text-[14px] font-bold text-[#141618]">
-          {[
-            ["صفحه اصلی", "/"],
-            ["ویدئو", "/#videos"],
-            ["عکس", "/#photos"],
-            ["پنل مدیریت", "/admin"],
-          ].map(([label, href]) => (
+        <div className="mx-auto flex h-[52px] max-w-[1280px] items-center justify-center gap-10 px-7 text-[14px] font-bold text-[#141618]">
+          {navLinks.map(([label, href]) => (
             <a className="transition-colors hover:text-[#990108]" href={href} key={label}>
               {label}
             </a>
           ))}
         </div>
       </nav>
-      <TickerMarquee
-        className="mx-auto flex h-[48px] max-w-[1280px] items-center border-b border-[#cbced4] bg-[rgba(255,255,255,.95)] px-7 font-['Arimo:Bold',sans-serif]"
-        dataName="top crypto ticker strip"
-        gap={40}
-        speed={1.1}
-      >
-        {TICKER_SYMBOLS.map((symbol, i) => {
-          const value = market?.[i]?.[1] ?? null;
-          const change = market?.[i]?.[2] ?? null;
-          const num = change ? Number.parseFloat(change) : NaN;
-          const hasChange = Number.isFinite(num);
-          const isUp = hasChange ? num >= 0 : null;
-          return (
-            <div className="flex items-center gap-2 whitespace-nowrap" key={symbol}>
-              {COIN_IMAGE_BY_SYMBOL[symbol] && (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  alt=""
-                  className="size-[22px] shrink-0 rounded-[11px] border border-[#e2e6ef] bg-white object-cover shadow-[0px_5px_12px_0px_rgba(20,36,72,0.1)]"
-                  src={COIN_IMAGE_BY_SYMBOL[symbol]}
-                />
-              )}
-              <span className="text-[11px] tracking-[.85px] text-[#687086]">{symbol}</span>
-              <strong className="text-[13px] text-[#121728]">{value ?? "—"}</strong>
-              <span
-                className={`text-[11px] ${isUp === null ? "text-[#687086]" : isUp ? "text-[#087b55]" : "text-[#c93444]"}`}
-              >
-                {hasChange ? `${isUp ? "▲" : "▼"} ${Math.abs(num).toFixed(2)}%` : "—"}
-              </span>
-            </div>
-          );
-        })}
-        <span className="text-[11px] font-bold tracking-[.8px] text-[#687086]">CRYPTO MARKET</span>
-      </TickerMarquee>
     </header>
   );
 }
 
 /* ===================================================================== */
-/* Mobile header — verbatim port from DivScrollSpyContainer (Group top)  */
+/* Mobile header — homepage layout without its home-only price ticker.  */
 /* ===================================================================== */
 
 function TimthumbPhp() {
@@ -861,6 +827,7 @@ function MobileMenu({ nav, menuOpen, onClose }: { nav: NavItem[]; menuOpen: bool
       className="absolute left-0 right-0 top-[72px] z-50 bg-white shadow-xl"
       data-name="mobile-menu"
       dir="rtl"
+      style={{ fontFamily: "ui-sans-serif, system-ui, sans-serif" }}
       onClick={onClose}
     >
       <div className="grid grid-cols-2 gap-x-4 gap-y-1 px-5 py-4">
@@ -874,7 +841,7 @@ function MobileMenu({ nav, menuOpen, onClose }: { nav: NavItem[]; menuOpen: bool
           </a>
         ))}
         <a className="border-b border-[#f0f1f3] py-3 text-[13px] font-bold text-[#141618] transition-colors hover:text-[#990108]" href="/#videos">
-          ویدئو
+          ویدیو
         </a>
         <a className="border-b border-[#f0f1f3] py-3 text-[13px] font-bold text-[#141618] transition-colors hover:text-[#990108]" href="/#photos">
           عکس
@@ -888,17 +855,11 @@ function MobileHeader({ nav }: { nav: NavItem[] }) {
   const [menuOpen, setMenuOpen] = useState(false);
   return (
     <div className="grid-cols-[max-content] grid-rows-[max-content] inline-grid leading-[0] place-items-start relative shrink-0 w-[390px]" data-name="Group" dir="ltr">
-      <div className="col-1 h-[120px] ml-0 mt-0 relative row-1 w-[390px]" data-name="Vector">
-        <svg className="absolute block inset-0 size-full" fill="none" height="522" preserveAspectRatio="none" viewBox="0 0 390 522" width="390">
-          <path d="M390 0H0V522H390V0Z" fill="white" id="Vector" />
+      <div className="col-1 h-[72px] ml-0 mt-0 relative row-1 w-[390px]" data-name="Vector">
+        <svg className="absolute block inset-0 size-full" fill="none" height="72" preserveAspectRatio="none" viewBox="0 0 390 72" width="390">
+          <path d="M390 0H0V72H390V0Z" fill="#C93035" id="Vector" />
         </svg>
       </div>
-      <div className="col-1 h-[72px] ml-px mt-0 relative row-1 w-[388px]" data-name="Vector">
-        <svg className="absolute block inset-0 size-full" fill="none" height="72" preserveAspectRatio="none" viewBox="0 0 388 72" width="388">
-          <path d="M388 0H0V72H388V0Z" fill="#C93035" id="Vector" />
-        </svg>
-      </div>
-      <DivPcCvU />
       <div className="col-1 ml-[16.93px] mt-[4.96px] relative row-1 size-[61.276px]" data-name="Vector">
         <svg className="absolute block inset-0 size-full" fill="none" height="61.276" preserveAspectRatio="none" viewBox="0 0 61.276 61.276" width="61.276">
           <path d="M61.276 0H0V61.276H61.276V0Z" fill="#C93035" id="Vector" />
@@ -907,7 +868,7 @@ function MobileHeader({ nav }: { nav: NavItem[] }) {
       <div className="col-1 h-[69px] ml-[12px] mt-[2px] relative row-1 w-[76px]" data-name="IMG_20260802_154108_585 2">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img alt="" className="absolute h-full left-[-3.58%] max-w-none top-0 w-[100.6%]" src="/ecotimes-logo-mobile.png" />
+          <img alt="ECO TIMES" className="absolute inset-0 object-contain size-full" src="/ecotimes-logo.png" />
         </div>
       </div>
       <div className="col-1 ml-[309px] mt-[26px] relative row-1 size-[19.635px]" data-name="Vector">
@@ -963,15 +924,14 @@ export default function SiteHeader({
   breaking?: BreakingItem[];
   liveEnabled?: boolean;
 }) {
-  const market = useMarket();
   const nav: NavItem[] = navItems.length ? navItems : [];
 
   return (
     <>
       <div className="hidden font-['IRANSansX',sans-serif] lg:block">
-        <DesktopHeader nav={nav} market={market} />
+        <DesktopHeader nav={nav} />
       </div>
-      <div className="lg:hidden">
+      <div className="sticky top-0 z-40 lg:hidden">
         <MobileFrame>
           <MobileHeader nav={nav} />
         </MobileFrame>

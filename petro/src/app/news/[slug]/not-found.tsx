@@ -1,11 +1,13 @@
 import Link from "next/link";
 import SiteHeader from "@/components/petro/site-header";
 import SiteFooter from "@/components/petro/site-footer";
+import { getNavCategories } from "@/lib/home-data";
 
-export default function NewsNotFound() {
+export default async function NewsNotFound() {
+  const navItems = await getNavCategories();
   return (
     <>
-      <SiteHeader />
+      <SiteHeader navItems={navItems} />
       <main className="flex-1 bg-white flex items-center justify-center px-4 py-24">
         <div className="text-center max-w-md">
           <div className="text-7xl font-black text-zinc-200 mb-4">۴۰۴</div>

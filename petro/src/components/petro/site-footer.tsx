@@ -416,7 +416,7 @@ function DivGerEc6() {
 
 function FooterPUpJ() {
   return (
-    <div className="bg-[#000e2c] content-stretch flex h-[570px] items-start justify-center relative shrink-0 w-[390px]" data-name="footer.pUpJ">
+    <div className="bg-[#c93035] content-stretch flex h-[570px] items-start justify-center relative shrink-0 w-[390px]" data-name="footer.pUpJ">
       <DivGerEc6 />
     </div>
   );
@@ -426,8 +426,8 @@ export default function SiteFooter() {
   return (
     <>
       {/* Desktop — verbatim port from front/src/DesktopPage.tsx */}
-      <footer className="hidden bg-[#c93035] text-white lg:block">
-        <div className="mx-auto px-7 py-12">
+      <footer className="hidden bg-[#c93035] font-['IRANSansX',sans-serif] text-white lg:block">
+        <div className="mx-auto max-w-[1280px] px-7 py-12">
           <div className="flex items-start justify-between border-b border-[#969ca8] pb-10">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img alt="اکو تایمز" className="h-[86px] w-[140px] object-contain" src="/ecotimes-logo-white.png" />

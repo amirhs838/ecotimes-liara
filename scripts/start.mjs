@@ -24,6 +24,7 @@ const PROXY_PREFIXES = [
   "/images/",
   "/videos/",
   "/icons/",
+  "/fonts/",
   "/placeholders/",
   "/market/",
   "/_next/",
@@ -44,6 +45,8 @@ const PROXY_EXACT = new Set([
   "/ecotimes-logo-red.png",
   "/ecotimes-logo-red2.png",
   "/ecotimes-logo-white.png",
+  "/ecotimes-logo.png",
+  "/ecotimes-logo-mobile-footer.png",
 ]);
 
 const MIME = {

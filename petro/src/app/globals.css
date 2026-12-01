@@ -57,7 +57,7 @@
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url("https://static.figma.com/font/Inter_1") format("woff2");
+  src: url("/fonts/Inter.ttf") format("truetype");
 }
 
 @font-face {
@@ -65,7 +65,7 @@
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url("https://static.figma.com/font/Inter_1") format("woff2");
+  src: url("/fonts/Inter.ttf") format("truetype");
 }
 
 @theme inline {
