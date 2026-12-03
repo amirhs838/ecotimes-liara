@@ -1,5 +1,5 @@
 # EcoTimes - Liara production Docker (standalone — fast build, no 982MB node_modules copy)
-FROM node:22-bookworm-slim AS base
+FROM docker-mirror.liara.ir/library/node:22-bookworm-slim AS base
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV CI=true
@@ -37,7 +37,7 @@ ENV VITE_API_URL=""
 RUN npm --prefix petro run build && npm --prefix front run build
 
 # 3) Runner — only standalone output + assets
-FROM node:22-bookworm-slim AS runner
+FROM docker-mirror.liara.ir/library/node:22-bookworm-slim AS runner
 WORKDIR /app
 RUN apt-get update -y && apt-get install -y openssl ca-certificates && rm -rf /var/lib/apt/lists/*
 
