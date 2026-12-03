@@ -13,6 +13,7 @@ import type { UploadedMedia } from "@/lib/upload-client";
 import { slugify } from "@/lib/slugify";
 import { parseVideoEmbed } from "@/lib/video-embed";
 import { sectionRoleHint } from "@/lib/section-role";
+import { postDateTimeInputToIso, toPostDateTimeInput } from "@/lib/post-time";
 import { Loader2, AlertTriangle } from "lucide-react";
 
 // ---------- types ----------
@@ -195,11 +196,7 @@ export default function PostForm({
   // default publish time = now (once, for new posts)
   useEffect(() => {
     if (!initial && !form.publishedAtLocal) {
-      const d = new Date();
-      const local = new Date(d.getTime() - d.getTimezoneOffset() * 60000)
-        .toISOString()
-        .slice(0, 16);
-      set("publishedAtLocal", local);
+      set("publishedAtLocal", toPostDateTimeInput(new Date()));
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -235,6 +232,13 @@ export default function PostForm({
     if (form.innerImage && !form.innerImageAlt.trim())
       e.innerImageAlt = "متن جایگزین تصویر داخل خبر الزامی است";
     if (!form.publishedAtLocal) e.publishedAt = "تاریخ انتشار الزامی است";
+    else {
+      try {
+        postDateTimeInputToIso(form.publishedAtLocal);
+      } catch {
+        e.publishedAt = "تاریخ انتشار نامعتبر است";
+      }
+    }
     if (form.videoType === "UPLOAD" && !form.videoMedia)
       e.video = "فایل ویدیو را انتخاب کنید";
     if (
@@ -269,7 +273,7 @@ export default function PostForm({
       slug: form.slug || null,
       hasOwnPage: form.hasOwnPage,
       status: form.status,
-      publishedAt: new Date(form.publishedAtLocal).toISOString(),
+      publishedAt: postDateTimeInputToIso(form.publishedAtLocal),
       categoryId: form.categoryId,
       categoryIds: form.categoryIds,
       tags: form.tags,
@@ -583,7 +587,7 @@ export default function PostForm({
             </div>
 
             <div className="bg-white border border-zinc-200 rounded-xl p-5 space-y-4">
-              <Field label="تاریخ و ساعت انتشار" required error={errors.publishedAt}>
+              <Field label="تاریخ و ساعت انتشار (به وقت تهران)" required error={errors.publishedAt}>
                 <Input
                   type="datetime-local"
                   dir="ltr"

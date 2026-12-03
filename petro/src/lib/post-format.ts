@@ -1,19 +1,25 @@
 // Display formatting helpers for posts on the public site (server-side).
+import { POST_TIME_ZONE } from "./post-time";
 
 export function faDigits(s: string | number): string {
   return String(s).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d]);
 }
 
 export function faDate(d: Date): string {
-  return d.toLocaleDateString("fa-IR");
+  return d.toLocaleDateString("fa-IR", { timeZone: POST_TIME_ZONE });
 }
 
 export function faTime(d: Date): string {
-  return d.toLocaleTimeString("fa-IR", { hour: "2-digit", minute: "2-digit" });
+  return d.toLocaleTimeString("fa-IR", {
+    timeZone: POST_TIME_ZONE,
+    hour: "2-digit",
+    minute: "2-digit",
+  });
 }
 
 export function faDateLong(d: Date): string {
   return d.toLocaleDateString("fa-IR", {
+    timeZone: POST_TIME_ZONE,
     day: "numeric",
     month: "long",
     year: "numeric",

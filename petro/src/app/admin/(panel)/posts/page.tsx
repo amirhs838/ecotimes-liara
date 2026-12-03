@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { toast } from "sonner";
+import { POST_TIME_ZONE } from "@/lib/post-time";
 import {
   PlusCircle,
   Search,
@@ -181,6 +182,7 @@ export default function PostsListPage() {
                     </span>
                     <span className="tabular-nums">
                       {new Date(p.publishedAt).toLocaleString("fa-IR", {
+                        timeZone: POST_TIME_ZONE,
                         dateStyle: "short",
                         timeStyle: "short",
                       })}
