@@ -1,9 +1,10 @@
 import { spawn } from "node:child_process";
 import { createReadStream, existsSync, statSync } from "node:fs";
-import { createServer, request as httpRequest } from "node:http";
+import { createServer } from "node:http";
 import { createGzip } from "node:zlib";
 import { dirname, extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
+import { proxyRequest } from "./proxy.mjs";
 
 // Production launcher:
 //   - backend (Next.js API/admin/articles) on :3001
@@ -78,38 +79,6 @@ function shouldProxy(pathname) {
   return PROXY_PREFIXES.some((prefix) => pathname.startsWith(prefix));
 }
 
-function proxy(req, res) {
-  // Preserve original Host for CSRF check (isSameOrigin uses x-forwarded-host/host)
-  // and add forwarded headers so Next.js sees the real client IP/proto
-  const headers = {
-    ...req.headers,
-    host: req.headers.host ?? backend.host,
-    "x-forwarded-host": req.headers.host ?? backend.host,
-    "x-forwarded-proto": req.headers["x-forwarded-proto"] ?? (req.socket.encrypted ? "https" : "http"),
-    "x-forwarded-for": req.headers["x-forwarded-for"] ?? req.socket.remoteAddress ?? "",
-    "x-real-ip": req.socket.remoteAddress ?? "",
-  };
-  delete headers["accept-encoding"];
-  const upstream = httpRequest(
-    {
-      hostname: backend.hostname,
-      port: backend.port || 80,
-      path: req.url,
-      method: req.method,
-      headers,
-    },
-    (up) => {
-      res.writeHead(up.statusCode ?? 502, up.headers);
-      up.pipe(res);
-    }
-  );
-  upstream.on("error", () => {
-    if (!res.headersSent) res.writeHead(502, { "Content-Type": "text/plain; charset=utf-8" });
-    res.end("backend unavailable");
-  });
-  req.pipe(upstream);
-}
-
 function serveStatic(req, res) {
   const url = new URL(req.url ?? "/", "http://localhost");
   const requested = url.pathname === "/" ? "/index.html" : url.pathname;
@@ -152,7 +121,7 @@ if (!existsSync(join(distDir, "index.html"))) {
 
 createServer((req, res) => {
   const pathname = (req.url ?? "/").split("?")[0];
-  if (shouldProxy(pathname)) return proxy(req, res);
+  if (shouldProxy(pathname)) return proxyRequest(req, res, backend);
   return serveStatic(req, res);
 }).listen(port, "0.0.0.0", () => {
   console.log(`[front] serving front/dist on http://localhost:${port} (proxy -> ${backend.origin})`);
