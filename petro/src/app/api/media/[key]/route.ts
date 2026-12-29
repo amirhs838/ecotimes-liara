@@ -4,6 +4,7 @@ import { createReadStream } from "fs";
 import { Readable } from "stream";
 import { GetObjectCommand } from "@aws-sdk/client-s3";
 import { db } from "@/lib/db";
+import { createImageJobs } from "@/lib/image-jobs";
 import { MEDIA_KEY_REGEX } from "@/lib/file-validation";
 import {
   localFilePath,
@@ -17,15 +18,14 @@ export const dynamic = "force-dynamic";
 
 // Browser Accept check: serve WebP when supported (images only)
 const WEBP_ACCEPT = /image\/webp/;
-const IMAGE_WIDTHS = new Set([240, 420, 640, 800, 1200, 1600]);
+const IMAGE_WIDTHS = new Set([240, 320, 420, 560, 640, 800, 1200, 1600]);
 const IMAGE_INPUT_LIMIT = 8 * 1024 * 1024;
 const IMAGE_CACHE_LIMIT = 16 * 1024 * 1024;
 const IMAGE_CACHE_TTL = 60 * 60 * 1000;
 // Recheck that the media record still exists on a regular basis.
 const MEDIA_RECHECK_MS = 30_000;
-const MAX_IMAGE_JOBS = 2;
+const scheduleImage = createImageJobs(2, 24, 8000);
 const imageCache = new Map<string, { bytes: Buffer; expires: number; checkedAt: number }>();
-const imageJobs = new Map<string, Promise<Buffer | null>>();
 let cachedBytes = 0;
 
 // Public media serving.
@@ -131,23 +131,22 @@ async function encodeWebP(key: string, width: number): Promise<Buffer | null> {
   }
 }
 
-function webpFor(key: string, width: number): Promise<Buffer | null> {
+function webpFor(key: string, width: number, urgent: boolean): Promise<Buffer | null> {
   const id = `${key}:${width}`;
   const cached = imageCache.get(id);
   if (cached) {
     imageCache.delete(id);
     if (cached.expires > Date.now()) {
       cached.checkedAt = Date.now();
+      // Keys are immutable. Keep actively requested images after DB revalidation.
+      cached.expires = cached.checkedAt + IMAGE_CACHE_TTL;
       imageCache.set(id, cached);
       return Promise.resolve(cached.bytes);
     }
     cachedBytes -= cached.bytes.length;
   }
-  const active = imageJobs.get(id);
-  if (active) return active;
-  // During bursts, stream the original instead of queueing more work in memory.
-  if (imageJobs.size >= MAX_IMAGE_JOBS) return Promise.resolve(null);
-  const job = encodeWebP(key, width).then((bytes) => {
+  return scheduleImage(id, async () => {
+    const bytes = await encodeWebP(key, width);
     if (bytes && bytes.length <= IMAGE_CACHE_LIMIT) {
       for (const [oldKey, entry] of imageCache) {
         if (cachedBytes + bytes.length <= IMAGE_CACHE_LIMIT) break;
@@ -159,17 +158,16 @@ function webpFor(key: string, width: number): Promise<Buffer | null> {
       cachedBytes += bytes.length;
     }
     return bytes;
-  }).finally(() => imageJobs.delete(id));
-  imageJobs.set(id, job);
-  return job;
+  }, urgent);
 }
 
-function webpResponse(webp: Buffer) {
+function webpResponse(webp: Buffer, status: "HIT" | "MISS" | "REVALIDATED") {
   return new Response(new Uint8Array(webp), { headers: {
     "Content-Type": "image/webp",
     "X-Content-Type-Options": "nosniff",
     "Cache-Control": "public, max-age=31536000, immutable",
     "Content-Length": String(webp.length),
+    "X-Image-Cache": status,
     Vary: "Accept",
   } });
 }
@@ -188,10 +186,12 @@ export async function GET(
   const wantsWebp = !req.headers.has("range") && (width !== 0 || WEBP_ACCEPT.test(req.headers.get("accept") ?? ""));
   const cached = wantsWebp ? imageCache.get(`${key}:${width}`) : undefined;
   if (cached && Date.now() < cached.expires && Date.now() - cached.checkedAt < MEDIA_RECHECK_MS) {
-    return webpResponse(cached.bytes);
+    return webpResponse(cached.bytes, "HIT");
   }
 
-  const media = await db.media.findUnique({ where: { key } });
+  const media = await db.media.findUnique({
+    where: { key }, select: { provider: true, mimeType: true, url: true },
+  });
   if (!media) {
     return new Response("Not found", { status: 404 });
   }
@@ -203,10 +203,12 @@ export async function GET(
     }
     // Image + browser supports WebP: proxy + convert on the fly
     if (wantsWebp && media.mimeType.startsWith("image/")) {
-      const webp = await webpFor(key, width);
-      if (webp) return webpResponse(webp);
+      const urgent = /\bu=[01]\b/.test(req.headers.get("priority") ?? "");
+      const webp = await webpFor(key, width, urgent);
+      if (webp) return webpResponse(webp, webp === cached?.bytes ? "REVALIDATED" : "MISS");
       const original = await proxyS3Media(req, key, media.mimeType);
       original.headers.set("Cache-Control", "no-store");
+      original.headers.set("X-Image-Cache", "FALLBACK");
       return original;
     }
     const base = s3PublicBase();

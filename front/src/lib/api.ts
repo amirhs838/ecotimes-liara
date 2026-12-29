@@ -12,6 +12,8 @@ export type HomePost = {
   isRecent: boolean;
   href: string | null;
   imageUrl?: string;
+  imageWidth?: number;
+  imageHeight?: number;
   imageAlt: string;
   views: string;
   videoUrl: string | null;
@@ -41,6 +43,7 @@ export type HomeData = {
 export const API_URL = String(import.meta.env.VITE_API_URL ?? "").replace(/\/$/, "");
 
 export function absoluteAsset(url: string | null | undefined): string | undefined {
+  url = url?.trim();
   if (!url) return undefined;
   if (/^https?:\/\//.test(url)) return url;
   return `${API_URL}${url.startsWith("/") ? url : `/${url}`}`;
@@ -65,7 +68,7 @@ export function fetchHomeData(): Promise<HomeData> {
 export function fetchMarket(): Promise<MarketItem[] | null> {
   return (async () => {
     try {
-      const res = await fetch(`${API_URL}/api/public/market`);
+      const res = await fetch(`${API_URL}/api/public/market`, { priority: "low" });
       if (!res.ok) return null;
       const json = await res.json();
       if (!json.ok) return null;

@@ -21,6 +21,8 @@ export interface HomePost {
   isRecent: boolean;
   href: string | null; // null when the post has no dedicated page
   imageUrl?: string;
+  imageWidth?: number;
+  imageHeight?: number;
   imageAlt: string;
   views: string;
   videoUrl: string | null;
@@ -46,7 +48,9 @@ function toHomePost(p: any): HomePost {
     publishedAgo: faRelativeTime(publishedAt),
     isRecent: Date.now() - publishedAt.getTime() < 3 * 60 * 60 * 1000,
     href: p.hasOwnPage ? `/news/${p.slug}` : null,
-    imageUrl: p.homeImage?.url ?? undefined,
+    imageUrl: p.homeImage?.url?.trim() || undefined,
+    imageWidth: p.homeImage?.width || undefined,
+    imageHeight: p.homeImage?.height || undefined,
     imageAlt: p.homeImageAlt || p.title,
     views: faViews(p.views),
     videoUrl: p.videoUrl ?? null,
@@ -75,7 +79,7 @@ const postSelect = {
   homepageVideoType: true,
   homepageVideoUrl: true,
   category: { select: { name: true, slug: true } },
-  homeImage: { select: { url: true } },
+  homeImage: { select: { url: true, width: true, height: true } },
 } as const;
 
 const publishedWhere = () => ({

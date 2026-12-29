@@ -7,7 +7,7 @@ import coinXrpImage from "./imports/DivScrollSpyContainer/072c287437aa52016c1b5a
 import coinSolImage from "./imports/DivScrollSpyContainer/13fc82c7bdbbc2e1b4ebef690ef9ba20e913a018.png";
 import coinTrxImage from "./imports/DivScrollSpyContainer/coin-5.png";
 import coinHypeImage from "./imports/DivScrollSpyContainer/coin-6.png";
-import logoImage from "./imports/DivScrollSpyContainer/logo.home.webp";
+import BrandLogo from "./BrandLogo";
 import type { ReactNode } from "react";
 import { useState } from "react";
 import { API_URL, absoluteAsset, articleUrl, type HomePost, type NavItem } from "./lib/api";
@@ -90,10 +90,12 @@ function PostImage({
   post,
   className = "",
   eager = false,
+  sizes,
 }: {
   post: HomePost;
   className?: string;
   eager?: boolean;
+  sizes?: string;
 }) {
   const src = absoluteAsset(post.imageUrl);
   if (!src) return <div className={`${className} bg-[#f4f5f6]`} aria-label={post.imageAlt} />;
@@ -101,7 +103,8 @@ function PostImage({
     <HomeImage
       alt={post.imageAlt}
       className={`${className} object-cover`}
-      src={src}
+      post={post}
+      sizes={sizes}
       priority={eager}
     />
   );
@@ -172,7 +175,7 @@ function DesktopHeader() {
           >
             {menuOpen ? <CloseIcon /> : <MenuIcon />}
           </button>
-          <img alt="اکو تایمز" className="h-[80px] w-[107px] object-contain" src={logoImage} />
+          <BrandLogo alt="اکو تایمز" className="h-[80px] w-[107px] object-contain" />
           <button aria-label="جستجو" className="grid size-11 place-items-center" type="button">
             <SearchIcon />
           </button>
@@ -203,6 +206,8 @@ function DesktopHeader() {
               {coinImages[symbol] && (
                 <img
                   alt=""
+                  width={22}
+                  height={22}
                   className="size-[22px] shrink-0 rounded-[11px] border border-[#e2e6ef] bg-white object-cover"
                   src={coinImages[symbol]}
                 />
@@ -372,7 +377,7 @@ function DesktopPage() {
                 <div className="col-span-4 flex justify-center">
                   <StoryLink block href={articleUrl(magazineMain.href)}>
                     <div className="h-[560px] w-[374px] overflow-hidden bg-[#f4f5f6] shadow-[0_25px_50px_-12px_rgba(0,0,0,.35)]">
-                      <PostImage className="size-full" post={magazineMain} />
+                      <PostImage className="size-full" post={magazineMain} sizes="374px" />
                     </div>
                   </StoryLink>
                 </div>
@@ -411,7 +416,7 @@ function DesktopPage() {
               <article className="col-span-7">
                 <StoryLink block href={articleUrl(digitalMain.href)}>
                   <div className="aspect-video overflow-hidden rounded-[6px] bg-[#f4f5f6]">
-                    <PostImage className="size-full" post={digitalMain} />
+                    <PostImage className="size-full" post={digitalMain} sizes="(min-width: 1280px) 702px, 55vw" />
                   </div>
                   <p className="mt-4 text-[14px] font-medium text-[#990108]">{digitalMain.category}</p>
                   <h3 className="mt-2 text-[21px] font-bold leading-9">{digitalMain.title}</h3>
@@ -426,7 +431,7 @@ function DesktopPage() {
                         <h3 className="mt-2 text-[18px] font-bold leading-8">{story.title}</h3>
                       </div>
                       <div className="aspect-video w-[180px] overflow-hidden rounded-[6px] bg-[#f4f5f6]">
-                        <PostImage className="size-full" post={story} />
+                        <PostImage className="size-full" post={story} sizes="180px" />
                       </div>
                     </StoryLink>
                   </article>
@@ -446,9 +451,9 @@ function DesktopPage() {
             <p className="mb-3 text-left font-['Inknut_Antiqua:Bold',serif] text-[13px] text-white" dir="ltr">ADVERTISE</p>
             <StoryLink block href={articleUrl(adOne?.href ?? null)}>
               {adOne && absoluteAsset(adOne.imageUrl) ? (
-                <PostImage className="h-[210px] w-full" post={adOne} />
+                <PostImage className="h-[210px] w-full" post={adOne} sizes="(min-width: 1280px) 1192px, 94vw" />
               ) : (
-                <img alt="ADVERTISE" className="h-[210px] w-full object-cover" src={advertiseImage} />
+                <img alt="ADVERTISE" width={1440} height={960} loading="lazy" className="h-[210px] w-full object-cover" src={advertiseImage} />
               )}
             </StoryLink>
           </div>
@@ -458,9 +463,9 @@ function DesktopPage() {
           <div className="mx-auto grid max-w-[1280px] grid-cols-2 items-center gap-10 px-7 py-10">
             <StoryLink block href={articleUrl(adTwo?.href ?? null)}>
               {adTwo && absoluteAsset(adTwo.imageUrl) ? (
-                <PostImage className="aspect-video w-full rounded-[6px]" post={adTwo} />
+                <PostImage className="aspect-video w-full rounded-[6px]" post={adTwo} sizes="(min-width: 1280px) 592px, 46vw" />
               ) : (
-                <img alt="صرافی والکس" className="aspect-video w-full rounded-[6px] object-cover" src={wallexImage} />
+                <img alt="صرافی والکس" width={1440} height={810} loading="lazy" className="aspect-video w-full rounded-[6px] object-cover" src={wallexImage} />
               )}
             </StoryLink>
             <div className="text-center">
@@ -488,7 +493,7 @@ function DesktopPage() {
                   <article className="group flex min-h-[138px] items-center gap-5 border-b border-[#cbced4] py-5" key={post.id}>
                     <StoryLink href={articleUrl(post.href)} className="contents">
                       <div className="size-[112px] shrink-0 overflow-hidden rounded-[6px] bg-[#f4f5f6]">
-                        <PostImage className="size-full transition-transform duration-300 group-hover:scale-[1.02]" post={post} />
+                        <PostImage className="size-full transition-transform duration-300 group-hover:scale-[1.02]" post={post} sizes="112px" />
                       </div>
                       <div>
                         <p className="text-[14px] font-medium text-[#990108]">{post.category}</p>
@@ -512,7 +517,7 @@ function DesktopPage() {
             <div className="grid grid-cols-12 grid-rows-2 gap-3">
               <StoryLink href={articleUrl(galleryBig?.href ?? null)} className="contents">
                 {galleryBig && absoluteAsset(galleryBig.imageUrl) ? (
-                  <PostImage className="col-span-6 row-span-2 h-[520px] w-full rounded-[6px]" post={galleryBig} />
+                  <PostImage className="col-span-6 row-span-2 h-[520px] w-full rounded-[6px]" post={galleryBig} sizes="(min-width: 1280px) 606px, 48vw" />
                 ) : (
                   <div className="col-span-6 row-span-2 h-[520px] w-full rounded-[6px] bg-[#f4f5f6]" />
                 )}
@@ -520,7 +525,7 @@ function DesktopPage() {
               {galleryTiles.map((post) => (
                 <StoryLink href={articleUrl(post.href)} className="contents" key={post.id}>
                   {absoluteAsset(post.imageUrl) ? (
-                    <PostImage className="col-span-3 h-[254px] w-full rounded-[6px]" post={post} />
+                    <PostImage className="col-span-3 h-[254px] w-full rounded-[6px]" post={post} sizes="(min-width: 1280px) 297px, 24vw" />
                   ) : (
                     <div className="col-span-3 h-[254px] w-full rounded-[6px] bg-[#f4f5f6]" />
                   )}
@@ -534,7 +539,7 @@ function DesktopPage() {
       <footer className="bg-[#c93035] text-white">
         <div className="mx-auto max-w-[1280px] px-7 py-12">
           <div className="flex items-start justify-between border-b border-[#969ca8] pb-10">
-            <img alt="اکو تایمز" className="h-[86px] w-[140px] object-contain" src={`${API_URL}/ecotimes-logo-white.png`} />
+            <img alt="اکو تایمز" width={1742} height={1145} loading="lazy" className="h-[86px] w-[140px] object-contain" src={`${API_URL}/ecotimes-logo-white.png`} />
             <div className="flex gap-20 text-[14px] font-bold">
               <a href="/about">درباره ما</a><a href="/about">ارتباط با ما</a><a href="#">پیوند ها</a>
             </div>

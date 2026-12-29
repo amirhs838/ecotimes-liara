@@ -36,8 +36,8 @@ import imgFire4ApGmh2608051785938141886HpEmbedSl16X9TJpg from "./e7b819ab3fbf8af
 import imgFire5GtyGmh2608051785938142332HpEmbedSl16X9TJpg from "./b37d429ee7d8375ebb4f33904b24096fe3ff35c3.png";
 import imgFire1ApGmh2608051785938141462HpEmbedSl16X9TJpg from "./701a8229b01625d046449a82f68b657c4e48a84f.png";
 import imgFire3GtyGmh2608051785938142778HpEmbedSl16X9TJpg from "./723884ecb125e94828d6870c0c6de46d2dbd6a7a.png";
-import imgAbcnLogo from "./5ebe0a821e4b54a4e643c895ba1be6a544f83528.home.webp";
-import imgLogo from "./logo.home.webp";
+import imgAbcnLogo from "./5ebe0a821e4b54a4e643c895ba1be6a544f83528.png";
+import BrandLogo from "@/BrandLogo";
 import { imgIFaLight, imgIFaLight1, imgRectangle } from "./svg-4phsu";
 import { createContext, useContext, useRef, useState, type ReactNode } from "react";
 import { API_URL, absoluteAsset, articleUrl, type NavItem } from "@/lib/api";
@@ -62,7 +62,7 @@ function TimthumbPhp() {
       <div aria-hidden className="absolute inset-0 rounded-[11px]">
         <div className="absolute bg-white inset-0 rounded-[11px]" />
         <div className="absolute inset-0 overflow-hidden rounded-[11px]">
-          <img alt="" className="absolute left-0 max-w-none size-full top-0" src={imgTimthumbPhp} />
+          <img alt="" width={25} height={25} className="absolute left-0 max-w-none size-full top-0" src={imgTimthumbPhp} />
         </div>
       </div>
       <div aria-hidden className="absolute border border-[#e2e6ef] border-solid inset-0 rounded-[11px] shadow-[0px_5px_12px_0px_rgba(20,36,72,0.1)]" />
@@ -165,7 +165,7 @@ function TimthumbPhp1() {
       <div aria-hidden className="absolute inset-0 rounded-[11px]">
         <div className="absolute bg-white inset-0 rounded-[11px]" />
         <div className="absolute inset-0 overflow-hidden rounded-[11px]">
-          <img alt="" className="absolute left-0 max-w-none size-full top-0" src={imgTimthumbPhp1} />
+          <img alt="" width={25} height={25} className="absolute left-0 max-w-none size-full top-0" src={imgTimthumbPhp1} />
         </div>
       </div>
       <div aria-hidden className="absolute border border-[#e2e6ef] border-solid inset-0 rounded-[11px] shadow-[0px_5px_12px_0px_rgba(20,36,72,0.1)]" />
@@ -224,7 +224,7 @@ function TimthumbPhp2() {
       <div aria-hidden className="absolute inset-0 rounded-[11px]">
         <div className="absolute bg-white inset-0 rounded-[11px]" />
         <div className="absolute inset-0 overflow-hidden rounded-[11px]">
-          <img alt="" className="absolute left-0 max-w-none size-full top-0" src={imgTimthumbPhp2} />
+          <img alt="" width={25} height={25} className="absolute left-0 max-w-none size-full top-0" src={imgTimthumbPhp2} />
         </div>
       </div>
       <div aria-hidden className="absolute border border-[#e2e6ef] border-solid inset-0 rounded-[11px] shadow-[0px_5px_12px_0px_rgba(20,36,72,0.1)]" />
@@ -283,7 +283,7 @@ function TimthumbPhp3() {
       <div aria-hidden className="absolute inset-0 rounded-[11px]">
         <div className="absolute bg-white inset-0 rounded-[11px]" />
         <div className="absolute inset-0 overflow-hidden rounded-[11px]">
-          <img alt="" className="absolute left-0 max-w-none size-full top-0" src={imgTimthumbPhp3} />
+          <img alt="" width={25} height={25} className="absolute left-0 max-w-none size-full top-0" src={imgTimthumbPhp3} />
         </div>
       </div>
       <div aria-hidden className="absolute border border-[#e2e6ef] border-solid inset-0 rounded-[11px] shadow-[0px_5px_12px_0px_rgba(20,36,72,0.1)]" />
@@ -342,7 +342,7 @@ function TimthumbPhp4() {
       <div aria-hidden className="absolute inset-0 rounded-[11px]">
         <div className="absolute bg-white inset-0 rounded-[11px]" />
         <div className="absolute inset-0 overflow-hidden rounded-[11px]">
-          <img alt="" className="absolute left-0 max-w-none size-full top-0" src={imgTimthumbPhp4} />
+          <img alt="" width={25} height={25} className="absolute left-0 max-w-none size-full top-0" src={imgTimthumbPhp4} />
         </div>
       </div>
       <div aria-hidden className="absolute border border-[#e2e6ef] border-solid inset-0 rounded-[11px] shadow-[0px_5px_12px_0px_rgba(20,36,72,0.1)]" />
@@ -398,7 +398,7 @@ function ASignalDeskTicker4() {
 function Image1() {
   return (
     <div className="relative shrink-0 size-[22px]" data-name="image">
-      <img alt="" className="absolute left-0 max-w-none size-full top-0" src={imgTimthumbPhp5} />
+      <img alt="" width={22} height={22} className="absolute left-0 max-w-none size-full top-0" src={imgTimthumbPhp5} />
     </div>
   );
 }
@@ -459,7 +459,7 @@ function ASignalDeskTicker5() {
 function Image3() {
   return (
     <div className="relative shrink-0 size-[22px]" data-name="image">
-      <img alt="" className="absolute left-0 max-w-none size-full top-0" src={imgTimthumbPhp6} />
+      <img alt="" width={22} height={22} className="absolute left-0 max-w-none size-full top-0" src={imgTimthumbPhp6} />
     </div>
   );
 }
@@ -665,7 +665,7 @@ function ClipPathGroup({ hidden = false, bare = false }: { hidden?: boolean; bar
     <div className={`col-1 grid-cols-[max-content] grid-rows-[max-content] inline-grid ${bare ? "" : "ml-[15.23px] mt-[127px]"} place-items-start relative row-1 ${hidden ? "invisible" : ""}`} data-name="Clip path group">
       <div className="col-1 h-[211.083px] mask-alpha mask-intersect mask-no-clip mask-no-repeat mask-position-[-0.766px_-0.38px] mask-size-[360.547px_211.083px] ml-[0.77px] mt-[0.38px] relative row-1 w-[360.547px]" style={{ maskImage: `url("${imgRectangle}")` }} data-name="Rectangle">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <HomeImage alt={d?.hero?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" src={absoluteAsset(d?.hero?.imageUrl) ?? imgRectangle1} width={720} height={422} priority />
+          <HomeImage alt={d?.hero?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" post={d?.hero} src={imgRectangle1} width={720} height={422} priority />
         </div>
       </div>
     </div>
@@ -806,7 +806,7 @@ function HeaderGroup() {
       </div>
       <div className="col-1 h-[69px] ml-[12px] mt-[2px] relative row-1 w-[76px]" data-name="IMG_20260802_154108_585 2">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <img alt="ECO TIMES" className="absolute inset-0 object-contain size-full" src={imgLogo} />
+          <BrandLogo className="absolute inset-0 object-contain size-full" />
         </div>
       </div>
       <div className="col-1 ml-[309px] mt-[26px] relative row-1 size-[19.635px]" data-name="Vector">
@@ -898,13 +898,13 @@ function AbcNewsLiveAbcMl2502101739199021469HpMain16X9Jpg() {
       <div className="absolute h-[211px] left-[-6px] top-0 w-[374px]" data-name="ChatGPT Image Aug 6, 2026, 01_16_30 PM 1">
         {d?.video?.isUploadedVideo ? (
           <>
-            <AutoPlayVideo post={d.video} fallbackPoster={imgChatGptImageAug62026011630Pm1} />
+            <AutoPlayVideo sizes="96vw" post={d.video} fallbackPoster={imgChatGptImageAug62026011630Pm1} />
             <div className="absolute content-stretch flex inset-0 items-center justify-center pointer-events-none" data-name="div.MediaPlaceholder__Overlay">
               <PlayVideo />
             </div>
           </>
         ) : (
-          <HomeImage alt={d?.video?.imageAlt ?? ""} className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={absoluteAsset(d?.video?.imageUrl) ?? imgChatGptImageAug62026011630Pm1} />
+          <HomeImage alt={d?.video?.imageAlt ?? ""} className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" post={d?.video} src={imgChatGptImageAug62026011630Pm1} sizes="96vw" />
         )}
       </div>
     </div>
@@ -1121,7 +1121,7 @@ function ModernaHqApJt2608041785874475703HpMain16X9Jpg() {
   return (
     <div className="h-[85.52px] relative shrink-0 w-[152.03px]" data-name="moderna-hq-ap-jt-260804_1785874475703_hpMain_16x9.jpg">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <HomeImage alt={d?.grid[0]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" src={absoluteAsset(d?.grid[0]?.imageUrl) ?? imgModernaHqApJt2608041785874475703HpMain16X9Jpg} />
+        <HomeImage alt={d?.grid[0]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" post={d?.grid[0]} src={imgModernaHqApJt2608041785874475703HpMain16X9Jpg} />
       </div>
     </div>
   );
@@ -1228,7 +1228,7 @@ function CyclosporiasisGtyGmh2608031785774719590HpMain16X9Jpg() {
   return (
     <div className="h-[85.52px] relative shrink-0 w-[152.03px]" data-name="cyclosporiasis-gty-gmh-260803_1785774719590_hpMain_16x9.jpg">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <HomeImage alt={d?.grid[1]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" src={absoluteAsset(d?.grid[1]?.imageUrl) ?? imgCyclosporiasisGtyGmh2608031785774719590HpMain16X9Jpg} />
+        <HomeImage alt={d?.grid[1]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" post={d?.grid[1]} src={imgCyclosporiasisGtyGmh2608031785774719590HpMain16X9Jpg} />
       </div>
     </div>
   );
@@ -1333,7 +1333,7 @@ function MarineOneTrumpGtyBh2608051785956524669HpMain16X9Jpg() {
   return (
     <div className="h-[85.52px] relative shrink-0 w-[152.03px]" data-name="Marine-one-trump-gty-bh-260805_1785956524669_hpMain_16x9.jpg">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <HomeImage alt={d?.grid[2]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" src={absoluteAsset(d?.grid[2]?.imageUrl) ?? imgMarineOneTrumpGtyBh2608051785956524669HpMain16X9Jpg} />
+        <HomeImage alt={d?.grid[2]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" post={d?.grid[2]} src={imgMarineOneTrumpGtyBh2608051785956524669HpMain16X9Jpg} />
       </div>
     </div>
   );
@@ -1438,7 +1438,7 @@ function AlexMurdaugh2HtGmh2606291782748529819HpMain16X9Jpg() {
   return (
     <div className="h-[85.52px] relative shrink-0 w-[152.03px]" data-name="Alex-Murdaugh-2-ht-gmh-260629_1782748529819_hpMain_16x9.jpg">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <HomeImage alt={d?.grid[3]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" src={absoluteAsset(d?.grid[3]?.imageUrl) ?? imgAlexMurdaugh2HtGmh2606291782748529819HpMain16X9Jpg} />
+        <HomeImage alt={d?.grid[3]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" post={d?.grid[3]} src={imgAlexMurdaugh2HtGmh2606291782748529819HpMain16X9Jpg} />
       </div>
     </div>
   );
@@ -1543,7 +1543,7 @@ function Pirro1GtyGmh2608031785790335622HpMain16X9Jpg() {
   return (
     <div className="h-[85.52px] relative shrink-0 w-[152.03px]" data-name="pirro-1-gty-gmh-260803_1785790335622_hpMain_16x9.jpg">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <HomeImage alt={d?.grid[4]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" src={absoluteAsset(d?.grid[4]?.imageUrl) ?? imgPirro1GtyGmh2608031785790335622HpMain16X9Jpg} />
+        <HomeImage alt={d?.grid[4]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" post={d?.grid[4]} src={imgPirro1GtyGmh2608031785790335622HpMain16X9Jpg} />
       </div>
     </div>
   );
@@ -1648,7 +1648,7 @@ function AnthropicGtyJef2607311785503555591HpMain16X9Jpg() {
   return (
     <div className="h-[85.52px] relative shrink-0 w-[152.03px]" data-name="anthropic-gty-jef-260731_1785503555591_hpMain_16x9.jpg">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <HomeImage alt={d?.grid[5]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" src={absoluteAsset(d?.grid[5]?.imageUrl) ?? imgAnthropicGtyJef2607311785503555591HpMain16X9Jpg} />
+        <HomeImage alt={d?.grid[5]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" post={d?.grid[5]} src={imgAnthropicGtyJef2607311785503555591HpMain16X9Jpg} />
       </div>
     </div>
   );
@@ -2046,9 +2046,9 @@ function Component260805Abcnlp430VibeCheckHpMain16X9Jpg() {
       </div>
       <div className="absolute h-[86px] left-[0.03px] top-[-0.26px] w-[152px]" data-name="image 4">
         {d?.videos[0]?.isUploadedVideo ? (
-          <AutoPlayVideo post={d.videos[0]} />
+          <AutoPlayVideo sizes="93vw" post={d.videos[0]} />
         ) : (
-          <HomeImage alt={d?.videos[0]?.imageAlt ?? ""} className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={absoluteAsset(d?.videos[0]?.imageUrl) ?? imgImage4} />
+          <HomeImage alt={d?.videos[0]?.imageAlt ?? ""} className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" post={d?.videos[0]} src={imgImage4} sizes="93vw" />
         )}
       </div>
       <DivVztd4 />
@@ -2148,7 +2148,7 @@ function Component260805Abcnlp430SpiralHpMain16X9Jpg() {
         {d?.videos[1]?.isUploadedVideo ? (
           <AutoPlayVideo post={d.videos[1]} />
         ) : (
-          <HomeImage alt={d?.videos[1]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" src={absoluteAsset(d?.videos[1]?.imageUrl) ?? img260805Abcnlp430SpiralHpMain16X9Jpg} />
+          <HomeImage alt={d?.videos[1]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" post={d?.videos[1]} src={img260805Abcnlp430SpiralHpMain16X9Jpg} />
         )}
       </div>
     </div>
@@ -2296,7 +2296,7 @@ function Component260805Gma3Yeonjun1HpMain16X9Jpg() {
         {d?.videos[2]?.isUploadedVideo ? (
           <AutoPlayVideo post={d.videos[2]} />
         ) : (
-          <HomeImage alt={d?.videos[2]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" src={absoluteAsset(d?.videos[2]?.imageUrl) ?? img260805Gma3Yeonjun1HpMain16X9Jpg} />
+          <HomeImage alt={d?.videos[2]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" post={d?.videos[2]} src={img260805Gma3Yeonjun1HpMain16X9Jpg} />
         )}
       </div>
     </div>
@@ -2692,7 +2692,7 @@ function BoxVideoRow({ index }: { index: number }) {
         {v?.isUploadedVideo ? (
           <AutoPlayVideo post={v} />
         ) : (
-          <HomeImage alt={v?.imageAlt ?? ""} className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={absoluteAsset(v?.imageUrl) ?? imgImage4} />
+          <HomeImage alt={v?.imageAlt ?? ""} className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" post={v} src={imgImage4} />
         )}
       </div>
               <div className="absolute content-stretch flex inset-[31.27px_76.01px_8.48px_8px] items-end" data-name="div.VZTD">
@@ -2816,9 +2816,9 @@ function DivImageWrapper1() {
     <div className="h-[203.63px] relative shrink-0 w-full" data-name="div.Image__Wrapper" onClick={() => { const href = articleUrl(d?.videos[0]?.href ?? null); if (href) window.location.href = href; }}>
       <div className="absolute h-[204px] left-0 top-[0.07px] w-[362px]" data-name="image 2">
         {d?.videos[0]?.isUploadedVideo ? (
-          <AutoPlayVideo post={d.videos[0]} />
+          <AutoPlayVideo sizes="93vw" post={d.videos[0]} />
         ) : (
-          <HomeImage alt={d?.videos[0]?.imageAlt ?? ""} className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={absoluteAsset(d?.videos[0]?.imageUrl) ?? imgImage2} />
+          <HomeImage alt={d?.videos[0]?.imageAlt ?? ""} className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" post={d?.videos[0]} src={imgImage2} sizes="93vw" />
         )}
       </div>
     </div>
@@ -2968,7 +2968,7 @@ function DivLfXjE() {
 
 function DivGerEc1() {
   return (
-    <div className="bg-[#000e2c] content-stretch flex flex-col items-start pb-[32px] pt-[36px] px-[14px] relative shrink-0 w-full" data-name="div.GerEc">
+    <div className="bg-[#000e2c] content-stretch flex flex-col items-start pb-[32px] pt-[36px] px-[14px] relative shrink-0 w-full [content-visibility:auto] [contain-intrinsic-block-size:auto_761px]" data-name="div.GerEc">
       <DivLfXjE />
     </div>
   );
@@ -2978,7 +2978,7 @@ function Component() {
   const d = useMobileHome();
   return (
     <div className="h-[436px] relative bg-white shadow-[0px_25px_50px_-12px_rgba(0,0,0,0.35)] shrink-0 w-[291px]" data-name="تست" onClick={() => { const href = articleUrl(d?.magazine[0]?.href ?? null); if (href) window.location.href = href; }}>
-      <HomeImage alt={d?.magazine[0]?.imageAlt ?? ""} className="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src={absoluteAsset(d?.magazine[0]?.imageUrl) ?? img} />
+      <HomeImage alt={d?.magazine[0]?.imageAlt ?? ""} className="absolute inset-0 max-w-none object-contain pointer-events-none size-full" post={d?.magazine[0]} src={img} sizes="75vw" width={291} height={436} />
     </div>
   );
 }
@@ -3269,7 +3269,7 @@ function DivPx() {
 
 function SectionBgWhite() {
   return (
-    <div className="bg-white border-[#e4e4e7] border-b border-solid content-stretch flex flex-col min-h-[1145.73px] items-start px-[16px] py-[32px] relative shrink-0 w-[390px]" data-name="section.bg-white">
+    <div className="bg-white border-[#e4e4e7] border-b border-solid content-stretch flex flex-col min-h-[1145.73px] items-start px-[16px] py-[32px] relative shrink-0 w-[390px] [content-visibility:auto] [contain-intrinsic-block-size:auto_1517px]" data-name="section.bg-white">
       <DivPx />
     </div>
   );
@@ -3410,7 +3410,7 @@ function ElSayed11ApGmh2608051785943198676HpMain16X9Jpg() {
   return (
     <div className="absolute aspect-[362/203.6300048828125] bottom-0 left-0 top-0" data-name="El-Sayed-11-ap-gmh-260805_1785943198676_hpMain_16x9.jpg" onClick={() => { const href = articleUrl(d?.digital[0]?.href ?? null); if (href) window.location.href = href; }}>
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <HomeImage alt={d?.digital[0]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" src={absoluteAsset(d?.digital[0]?.imageUrl) ?? imgElSayed11ApGmh2608051785943198676HpMain16X9Jpg} />
+        <HomeImage alt={d?.digital[0]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" post={d?.digital[0]} src={imgElSayed11ApGmh2608051785943198676HpMain16X9Jpg} sizes="93vw" />
       </div>
     </div>
   );
@@ -3586,7 +3586,7 @@ function ElSayed10ApGmh2608051785943199095HpMain16X9Jpg() {
   return (
     <div className="h-[85.52px] relative shrink-0 w-[152.03px]" data-name="El-Sayed-10-ap-gmh-260805_1785943199095_hpMain_16x9.jpg" onClick={() => { const href = articleUrl(d?.digital[1]?.href ?? null); if (href) window.location.href = href; }}>
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <HomeImage alt={d?.digital[1]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" src={absoluteAsset(d?.digital[1]?.imageUrl) ?? imgElSayed10ApGmh2608051785943199095HpMain16X9Jpg} />
+        <HomeImage alt={d?.digital[1]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" post={d?.digital[1]} src={imgElSayed10ApGmh2608051785943199095HpMain16X9Jpg} />
       </div>
     </div>
   );
@@ -3705,7 +3705,7 @@ function ElSayed7ApGmh2608051785942592371HpMain16X9Jpg() {
   return (
     <div className="h-[85.52px] relative shrink-0 w-[152.03px]" data-name="El-Sayed-7-ap-gmh-260805_1785942592371_hpMain_16x9.jpg" onClick={() => { const href = articleUrl(d?.digital[2]?.href ?? null); if (href) window.location.href = href; }}>
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <HomeImage alt={d?.digital[2]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" src={absoluteAsset(d?.digital[2]?.imageUrl) ?? imgElSayed7ApGmh2608051785942592371HpMain16X9Jpg} />
+        <HomeImage alt={d?.digital[2]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" post={d?.digital[2]} src={imgElSayed7ApGmh2608051785942592371HpMain16X9Jpg} />
       </div>
     </div>
   );
@@ -3780,7 +3780,7 @@ function DivSXarj() {
 
 function DivGerEc2() {
   return (
-    <div className="content-stretch flex flex-col min-h-[683px] items-start pb-[16px] pt-[66px] px-[14px] relative shrink-0 w-full" data-name="div.GerEc">
+    <div className="content-stretch flex flex-col min-h-[683px] items-start pb-[16px] pt-[66px] px-[14px] relative shrink-0 w-full [content-visibility:auto] [contain-intrinsic-block-size:auto_601px]" data-name="div.GerEc">
       <DivVztd10 />
       <DivSXarj />
     </div>
@@ -3816,13 +3816,13 @@ function DivLiAe21() {
   const ad = d?.sections?.["ad-1"]?.[0] ?? null;
   return (
     <div className="bg-[#000e2c] content-stretch flex flex-col h-[318px] isolate items-center pb-[16px] relative rounded-[6px] shrink-0 w-[362px]" data-name="div.liAe">
-      <div className="[word-break:break-word] flex flex-col font-['Inknut_Antiqua:Bold',sans-serif] h-[57px] justify-center leading-[0] not-italic relative shrink-0 text-[16px] text-white tracking-[-0.72px] w-full z-[2]">
+      <div className="[word-break:break-word] flex flex-col font-['Inknut_Antiqua:Bold',sans-serif] h-[57px] justify-center leading-[0] not-italic relative shrink-0 text-[16px] text-white tracking-[-0.72px] w-full z-[2] [content-visibility:auto]">
         <p className="leading-[27.6px] whitespace-pre-wrap" dir="auto">{`    ADVERTISE`}</p>
       </div>
       <div className="h-[297px] overflow-clip relative rounded-tl-[6px] rounded-tr-[6px] shrink-0 w-full z-[1]" data-name="div.GpQCA">
         <a className="block h-full w-full" href={articleUrl(ad?.href ?? null) ?? "#"}>
           {ad && absoluteAsset(ad.imageUrl) ? (
-            <HomeImage alt={ad.imageAlt} className="absolute inset-0 max-w-none object-cover size-full" src={absoluteAsset(ad.imageUrl)} />
+            <HomeImage alt={ad.imageAlt} className="absolute inset-0 max-w-none object-cover size-full" post={ad} sizes="93vw" width={362} height={297} />
           ) : (
             <DivFvQlf12 />
           )}
@@ -3927,11 +3927,11 @@ function DivLiAe22() {
   const d = useMobileHome();
   const ad = d?.sections?.["ad-2"]?.[0] ?? null;
   return (
-    <div className="bg-[#000e2c] content-stretch flex flex-col isolate items-center pt-[16px] relative shrink-0 w-full" data-name="div.liAe">
+    <div className="bg-[#000e2c] content-stretch flex flex-col isolate items-center pt-[16px] relative shrink-0 w-full [content-visibility:auto] [contain-intrinsic-block-size:auto_535px]" data-name="div.liAe">
       <a className="block w-full" href={articleUrl(ad?.href ?? null) ?? "#"}>
         {ad && absoluteAsset(ad.imageUrl) ? (
           <div className="h-[219.38px] relative shrink-0 w-full" data-name="div.FvQLF">
-            <HomeImage alt={ad.imageAlt} className="absolute inset-0 max-w-none object-cover size-full" src={absoluteAsset(ad.imageUrl)} />
+            <HomeImage alt={ad.imageAlt} className="absolute inset-0 max-w-none object-cover size-full" post={ad} sizes="100vw" />
           </div>
         ) : (
           <DancingWithTheStarsTheNextProSendsHome2DancersAfterChemistryChallenge />
@@ -4037,7 +4037,7 @@ function MdCrash1HtGmh2608051785961626040HpMainSquareJpg() {
   return (
     <div className="relative shrink-0 size-[101.75px]" data-name="md-crash-1-ht-gmh-260805_1785961626040_hpMain_square.jpg">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <HomeImage alt={d?.latestList[0]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" src={absoluteAsset(d?.latestList[0]?.imageUrl) ?? imgMdCrash1HtGmh2608051785961626040HpMainSquareJpg} />
+        <HomeImage alt={d?.latestList[0]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" post={d?.latestList[0]} src={imgMdCrash1HtGmh2608051785961626040HpMainSquareJpg} sizes="26vw" width={102} height={102} />
       </div>
     </div>
   );
@@ -4140,7 +4140,7 @@ function Pirro1GtyGmh2608031785790335622HpMainSquareJpg() {
   return (
     <div className="relative shrink-0 size-[101.75px]" data-name="pirro-1-gty-gmh-260803_1785790335622_hpMain_square.jpg">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <HomeImage alt={d?.latestList[1]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" src={absoluteAsset(d?.latestList[1]?.imageUrl) ?? imgPirro1GtyGmh2608031785790335622HpMainSquareJpg} />
+        <HomeImage alt={d?.latestList[1]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" post={d?.latestList[1]} src={imgPirro1GtyGmh2608031785790335622HpMainSquareJpg} sizes="26vw" width={102} height={102} />
       </div>
     </div>
   );
@@ -4245,7 +4245,7 @@ function ModernaHqApJt2608041785874475703HpMainSquareJpg() {
   return (
     <div className="relative shrink-0 size-[101.75px]" data-name="moderna-hq-ap-jt-260804_1785874475703_hpMain_square.jpg">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <HomeImage alt={d?.latestList[2]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" src={absoluteAsset(d?.latestList[2]?.imageUrl) ?? imgModernaHqApJt2608041785874475703HpMainSquareJpg} />
+        <HomeImage alt={d?.latestList[2]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" post={d?.latestList[2]} src={imgModernaHqApJt2608041785874475703HpMainSquareJpg} sizes="26vw" width={102} height={102} />
       </div>
     </div>
   );
@@ -4348,7 +4348,7 @@ function CandidaAurisGtyJef2608051785935833866HpMainSquareJpg() {
   return (
     <div className="relative shrink-0 size-[101.75px]" data-name="candida-auris-gty-jef-260805_1785935833866_hpMain_square.jpg">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <HomeImage alt={d?.latestList[3]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" src={absoluteAsset(d?.latestList[3]?.imageUrl) ?? imgCandidaAurisGtyJef2608051785935833866HpMainSquareJpg} />
+        <HomeImage alt={d?.latestList[3]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" post={d?.latestList[3]} src={imgCandidaAurisGtyJef2608051785935833866HpMainSquareJpg} sizes="26vw" width={102} height={102} />
       </div>
     </div>
   );
@@ -4451,7 +4451,7 @@ function MarineOneTrumpGtyBh2608051785956524669HpMainSquareJpg() {
   return (
     <div className="relative shrink-0 size-[101.75px]" data-name="Marine-one-trump-gty-bh-260805_1785956524669_hpMain_square.jpg">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <HomeImage alt={d?.latestList[4]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" src={absoluteAsset(d?.latestList[4]?.imageUrl) ?? imgMarineOneTrumpGtyBh2608051785956524669HpMainSquareJpg} />
+        <HomeImage alt={d?.latestList[4]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" post={d?.latestList[4]} src={imgMarineOneTrumpGtyBh2608051785956524669HpMainSquareJpg} sizes="26vw" width={102} height={102} />
       </div>
     </div>
   );
@@ -4554,7 +4554,7 @@ function WirestoryC5Cf0Ef4A260E6A517Fae615C08A1F8BSquareJpg() {
   return (
     <div className="relative shrink-0 size-[101.75px]" data-name="wirestory_c5cf0ef4a260e6a517fae615c08a1f8b_square.jpg">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <HomeImage alt={d?.latestList[5]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" src={absoluteAsset(d?.latestList[5]?.imageUrl) ?? imgWirestoryC5Cf0Ef4A260E6A517Fae615C08A1F8BSquareJpg} />
+        <HomeImage alt={d?.latestList[5]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" post={d?.latestList[5]} src={imgWirestoryC5Cf0Ef4A260E6A517Fae615C08A1F8BSquareJpg} sizes="26vw" width={102} height={102} />
       </div>
     </div>
   );
@@ -4691,7 +4691,7 @@ function ButtonMLash1() {
 
 function DivGerEc4() {
   return (
-    <div className="bg-[#f4f5f6] content-stretch flex flex-col min-h-[847px] items-start pb-[32px] pt-[24px] px-[14px] relative shrink-0 w-full" data-name="div.GerEc">
+    <div className="bg-[#f4f5f6] content-stretch flex flex-col min-h-[847px] items-start pb-[32px] pt-[24px] px-[14px] relative shrink-0 w-full [content-visibility:auto] [contain-intrinsic-block-size:auto_810px]" data-name="div.GerEc">
       <DivVztd12 />
       <ButtonMLash />
       <ButtonMLash1 />
@@ -4757,7 +4757,7 @@ function Fire2ApGmh2608051785938141032HpEmbedSl16X9TJpg() {
   return (
     <div className="absolute aspect-[362.0028381347656/203.9541778564453] bottom-[-0.33px] left-0 top-0" data-name="fire-2-ap-gmh-260805_1785938141032_hpEmbed_sl_16x9t.jpg">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <HomeImage alt={d?.photos[0]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" src={absoluteAsset(d?.photos[0]?.imageUrl) ?? imgFire2ApGmh2608051785938141032HpEmbedSl16X9TJpg} />
+        <HomeImage alt={d?.photos[0]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" post={d?.photos[0]} src={imgFire2ApGmh2608051785938141032HpEmbedSl16X9TJpg} sizes="93vw" />
       </div>
     </div>
   );
@@ -4822,7 +4822,7 @@ function Fire4ApGmh2608051785938141886HpEmbedSl16X9TJpg() {
   return (
     <div className="absolute aspect-[362.0031433105469/203.94741821289062] bottom-[-0.32px] left-0 top-0" data-name="fire-4-ap-gmh-260805_1785938141886_hpEmbed_sl_16x9t.jpg">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <HomeImage alt={d?.photos[1]?.imageAlt ?? ""} className="absolute h-[100.01%] left-0 max-w-none top-0 w-full object-cover" src={absoluteAsset(d?.photos[1]?.imageUrl) ?? imgFire4ApGmh2608051785938141886HpEmbedSl16X9TJpg} />
+        <HomeImage alt={d?.photos[1]?.imageAlt ?? ""} className="absolute h-[100.01%] left-0 max-w-none top-0 w-full object-cover" post={d?.photos[1]} src={imgFire4ApGmh2608051785938141886HpEmbedSl16X9TJpg} sizes="93vw" />
       </div>
     </div>
   );
@@ -4887,7 +4887,7 @@ function Fire5GtyGmh2608051785938142332HpEmbedSl16X9TJpg() {
   return (
     <div className="absolute aspect-[362.0016784667969/203.95631408691406] bottom-[-0.33px] left-0 top-0" data-name="fire-5-gty-gmh-260805_1785938142332_hpEmbed_sl_16x9t.jpg">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <HomeImage alt={d?.photos[2]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" src={absoluteAsset(d?.photos[2]?.imageUrl) ?? imgFire5GtyGmh2608051785938142332HpEmbedSl16X9TJpg} />
+        <HomeImage alt={d?.photos[2]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" post={d?.photos[2]} src={imgFire5GtyGmh2608051785938142332HpEmbedSl16X9TJpg} sizes="93vw" />
       </div>
     </div>
   );
@@ -4952,7 +4952,7 @@ function Fire1ApGmh2608051785938141462HpEmbedSl16X9TJpg() {
   return (
     <div className="absolute aspect-[362.000732421875/203.95396423339844] bottom-[-0.33px] left-0 top-0" data-name="fire-1-ap-gmh-260805_1785938141462_hpEmbed_sl_16x9t.jpg">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <HomeImage alt={d?.photos[3]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" src={absoluteAsset(d?.photos[3]?.imageUrl) ?? imgFire1ApGmh2608051785938141462HpEmbedSl16X9TJpg} />
+        <HomeImage alt={d?.photos[3]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" post={d?.photos[3]} src={imgFire1ApGmh2608051785938141462HpEmbedSl16X9TJpg} sizes="93vw" />
       </div>
     </div>
   );
@@ -5017,7 +5017,7 @@ function Fire3GtyGmh2608051785938142778HpEmbedSl16X9TJpg() {
   return (
     <div className="absolute aspect-[362/203.9499969482422] bottom-[-0.32px] left-0 top-0" data-name="fire-3-gty-gmh-260805_1785938142778_hpEmbed_sl_16x9t.jpg">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <HomeImage alt={d?.photos[4]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" src={absoluteAsset(d?.photos[4]?.imageUrl) ?? imgFire3GtyGmh2608051785938142778HpEmbedSl16X9TJpg} />
+        <HomeImage alt={d?.photos[4]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" post={d?.photos[4]} src={imgFire3GtyGmh2608051785938142778HpEmbedSl16X9TJpg} sizes="93vw" />
       </div>
     </div>
   );
@@ -5339,7 +5339,7 @@ function DivGerEc5() {
 function AbcnLogo() {
   return (
     <div className="h-[74px] relative shrink-0 w-[120px]" data-name="ABCN Logo">
-      <HomeImage alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAbcnLogo} />
+      <img alt="اکو تایمز" width={1742} height={1145} loading="lazy" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAbcnLogo} />
     </div>
   );
 }
@@ -5487,7 +5487,7 @@ function SectionVztd() {
 
 function SectionFKePq() {
   return (
-    <div className="content-stretch flex flex-col gap-[55.99px] items-start relative shrink-0 w-full" data-name="section.FKePQ">
+    <div className="content-stretch flex flex-col gap-[55.99px] items-start relative shrink-0 w-full [content-visibility:auto] [contain-intrinsic-block-size:auto_260px]" data-name="section.FKePQ">
       <AbcnLogo />
       <SectionVztd />
     </div>
@@ -5703,7 +5703,7 @@ function DivVztd26() {
 
 function SectionYiFgv() {
   return (
-    <div className="content-stretch flex flex-col gap-[21px] items-start relative shrink-0 w-full" data-name="section.YiFgv">
+    <div className="content-stretch flex flex-col gap-[21px] items-start relative shrink-0 w-full [content-visibility:auto] [contain-intrinsic-block-size:auto_169px] [overflow-clip-margin:4px]" data-name="section.YiFgv">
       <div className="bg-[#969ca8] h-[0.5px] relative shrink-0 w-full" data-name="div.WiMyE" />
       <DivVztd26 />
     </div>

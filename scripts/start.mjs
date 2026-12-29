@@ -132,7 +132,8 @@ if (!existsSync(join(distDir, "index.html"))) {
   process.exit(1);
 }
 
-const readHomeDocument = createHomeDocument(backend, readFileSync(join(distDir, "index.html"), "utf8"));
+const template = readFileSync(join(distDir, "index.html"), "utf8");
+const readHomeDocument = createHomeDocument(backend, template);
 
 createServer(async (req, res) => {
   const pathname = (req.url ?? "/").split("?")[0];
@@ -187,6 +188,14 @@ const pipe = (data) => {
 };
 child.stdout.on("data", pipe);
 child.stderr.on("data", pipe);
+// Next starts in a child process. Retry briefly while it binds its port.
+async function primeHome(attempt = 0) {
+  if (child.exitCode !== null) return;
+  if (await readHomeDocument() === template && attempt < 3) {
+    setTimeout(() => void primeHome(attempt + 1), 500 * (attempt + 1)).unref();
+  }
+}
+setTimeout(() => void primeHome(), 350).unref();
 child.on("exit", (code) => {
   console.log(`[backend] exited with code ${code} — static frontend keeps serving with fallbacks`);
 });

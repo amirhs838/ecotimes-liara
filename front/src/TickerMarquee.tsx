@@ -26,13 +26,19 @@ export default function TickerMarquee({
     const track = trackRef.current;
     if (!track) return;
     const first = track.firstElementChild as HTMLElement | null;
-    const copyWidth = () => (first ? first.offsetWidth + gap : 0);
+    if (!first) return;
+    // Track the width when prices or fonts change, not on every animation frame.
+    let width = 0;
+    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(([entry]) => {
+      width = Math.round(entry.contentRect.width) + gap;
+    });
+    observer?.observe(first);
     let last = performance.now();
 
     const tick = (now: number) => {
       const dt = Math.min((now - last) / 16.667, 3);
       last = now;
-      const w = copyWidth();
+      const w = observer ? width : first.offsetWidth + gap;
       if (w > 0 && !draggingRef.current) {
         posRef.current -= speed * dt;
         if (-posRef.current >= w) posRef.current += w;
@@ -41,7 +47,10 @@ export default function TickerMarquee({
       rafRef.current = requestAnimationFrame(tick);
     };
     rafRef.current = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafRef.current);
+    return () => {
+      cancelAnimationFrame(rafRef.current);
+      observer?.disconnect();
+    };
   }, [gap, speed]);
 
   const onPointerDown = useCallback((e: React.PointerEvent<HTMLDivElement>) => {

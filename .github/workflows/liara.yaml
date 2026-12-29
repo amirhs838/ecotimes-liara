@@ -7,7 +7,14 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - name: Check homepage assets before deployment
+        run: |
+          for file in front/src/imports/DivScrollSpyContainer/*.home.webp; do
+            test "$(file --mime-type -b "$file")" = image/webp || { echo "Invalid image: $file"; exit 1; }
+          done
       - uses: actions/setup-node@v3
         with:
           node-version: "22"

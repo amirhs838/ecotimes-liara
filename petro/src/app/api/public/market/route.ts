@@ -7,6 +7,7 @@ export const runtime = "nodejs";
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, OPTIONS",
+  "Cache-Control": "no-store",
 };
 
 // Ticker order as displayed in the header strip.
@@ -18,7 +19,7 @@ const WALLEX_API = "https://api.wallex.ir/hector/web/v1/markets";
 type TickerRow = [string, string, string];
 
 let cache: { at: number; items: (TickerRow | null)[] } | null = null;
-let refreshing = false;
+let refreshing: Promise<(TickerRow | null)[]> | undefined;
 
 /** Formats a large Toman price compactly so the ticker strip stays clean.
  *  BTC → "14.5B"   ETH → "455M"   XRP → "278K"
@@ -95,48 +96,28 @@ async function saveSnapshot(items: (TickerRow | null)[]) {
   }
 }
 
-async function refreshAndSave() {
-  if (refreshing) return;
-  refreshing = true;
-  try {
-    const lastGood: (TickerRow | null)[] | null = cache ? cache.items : await loadSnapshot();
-
-    let wallexMap: Map<string, { price: number; change: number }> | null = null;
-    try {
-      wallexMap = await fetchWallexMarkets();
-    } catch {
-      // wallex unreachable — fall through to last-known-good
-    }
-
-    const rows: (TickerRow | null)[] = SYMBOLS.map((symbol, i) => {
-      if (wallexMap) {
-        const d = wallexMap.get(symbol);
-        if (d) {
-          return [symbol, formatToman(d.price), formatChange(d.change)] as TickerRow;
-        }
-      }
-      return lastGood?.[i] ?? null;
-    });
-
-    cache = { at: Date.now(), items: rows };
-    await saveSnapshot(rows);
-    return rows;
-  } finally {
-    refreshing = false;
-  }
+async function refreshMarket() {
+  const [lastGood, wallexMap] = await Promise.all([
+    cache?.items ?? loadSnapshot(),
+    fetchWallexMarkets().catch(() => null),
+  ]);
+  const rows: (TickerRow | null)[] = SYMBOLS.map((symbol, i) => {
+    const data = wallexMap?.get(symbol);
+    if (data) return [symbol, formatToman(data.price), formatChange(data.change)] as TickerRow;
+    return lastGood?.[i] ?? null;
+  });
+  cache = { at: Date.now(), items: rows };
+  if (wallexMap?.size) after(() => saveSnapshot(rows));
+  return rows;
 }
 
-// GET /api/public/market — crypto ticker data from Wallex (Iranian market).
-// Single upstream call fetches all symbols. Responses are served instantly
-// from the in-memory cache; refresh happens after the response is sent.
+// Cold and expired requests share a refresh. Do not return empty rows to a
+// second visitor or serve expired prices while the upstream is available.
 export async function GET() {
-  if (cache) {
-    if (Date.now() - cache.at >= CACHE_TTL_MS && !refreshing) {
-      after(async () => { await refreshAndSave(); });
-    }
+  if (cache && Date.now() - cache.at < CACHE_TTL_MS) {
     return NextResponse.json({ ok: true, data: { items: cache.items } }, { headers: CORS_HEADERS });
   }
-
-  const items = await refreshAndSave();
-  return NextResponse.json({ ok: true, data: { items: items ?? [] } }, { headers: CORS_HEADERS });
+  refreshing ??= refreshMarket().finally(() => { refreshing = undefined; });
+  const items = await refreshing;
+  return NextResponse.json({ ok: true, data: { items } }, { headers: CORS_HEADERS });
 }

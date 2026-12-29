@@ -13,13 +13,14 @@ export default function AutoPlayVideo({
   post,
   className = "absolute inset-0",
   fallbackPoster,
+  sizes,
 }: {
   post: HomePost;
   className?: string;
   fallbackPoster?: string;
+  sizes?: string;
 }) {
   const src = absoluteAsset(post.videoUrl);
-  const poster = absoluteAsset(post.imageUrl) ?? fallbackPoster;
   const [active, setActive] = React.useState(false);
   const [playing, setPlaying] = React.useState(false);
   const ref = React.useRef<HTMLSpanElement>(null);
@@ -66,7 +67,7 @@ export default function AutoPlayVideo({
   if (!post.isUploadedVideo || !src) return null;
   return (
     <span ref={ref} className={`pointer-events-none block overflow-hidden ${className}`} aria-hidden>
-      {poster && <HomeImage alt="" className="absolute inset-0 size-full object-cover" src={poster}
+      {(post.imageUrl || fallbackPoster) && <HomeImage alt="" className="absolute inset-0 size-full object-cover" post={post} src={fallbackPoster} sizes={sizes}
         loading={fallbackPoster ? "eager" : undefined} fetchPriority="low" />}
       {active && <video
         ref={player}

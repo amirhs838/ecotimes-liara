@@ -22,11 +22,20 @@ function MobileFrame() {
   const home = useHomeData();
   const failed = useHomeFailed();
   useEffect(() => {
+    // The initial scale was already read before mounting the news cards.
+    // Observe the resulting viewport without forcing a second layout here.
+    if (typeof ResizeObserver !== "undefined") {
+      const observer = new ResizeObserver(([entry]) => {
+        const width = Math.round(entry.contentRect.width);
+        if (width > 0 && width < 1024) setScale(width / MOBILE_BASE_WIDTH);
+      });
+      observer.observe(document.documentElement);
+      return () => observer.disconnect();
+    }
     const update = () => {
       const w = document.documentElement.clientWidth;
       setScale(w < 1024 ? w / MOBILE_BASE_WIDTH : 1);
     };
-    update();
     window.addEventListener("resize", update);
     return () => window.removeEventListener("resize", update);
   }, []);
