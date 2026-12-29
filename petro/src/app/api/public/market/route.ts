@@ -120,6 +120,7 @@ async function refreshAndSave() {
 
     cache = { at: Date.now(), items: rows };
     await saveSnapshot(rows);
+    return rows;
   } finally {
     refreshing = false;
   }
@@ -130,12 +131,12 @@ async function refreshAndSave() {
 // from the in-memory cache; refresh happens after the response is sent.
 export async function GET() {
   if (cache) {
-    after(() => {
-      void refreshAndSave();
-    });
+    if (Date.now() - cache.at >= CACHE_TTL_MS && !refreshing) {
+      after(async () => { await refreshAndSave(); });
+    }
     return NextResponse.json({ ok: true, data: { items: cache.items } }, { headers: CORS_HEADERS });
   }
 
-  await refreshAndSave();
-  return NextResponse.json({ ok: true, data: { items: cache?.items ?? [] } }, { headers: CORS_HEADERS });
+  const items = await refreshAndSave();
+  return NextResponse.json({ ok: true, data: { items: items ?? [] } }, { headers: CORS_HEADERS });
 }

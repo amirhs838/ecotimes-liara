@@ -1,13 +1,24 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import DesktopPage from "./DesktopPage";
 import DivScrollSpyContainer from "./imports/DivScrollSpyContainer";
 import LoadingScreen from "./LoadingScreen";
 import { useHomeData, useHomeFailed } from "./lib/use-home-data";
 
 const MOBILE_BASE_WIDTH = 390;
+const DESKTOP_QUERY = "(min-width: 1024px)";
+
+function subscribeToViewport(callback: () => void) {
+  const media = window.matchMedia(DESKTOP_QUERY);
+  media.addEventListener("change", callback);
+  return () => media.removeEventListener("change", callback);
+}
+
+function isDesktop() {
+  return window.matchMedia(DESKTOP_QUERY).matches;
+}
 
 function MobileFrame() {
-  const [scale, setScale] = useState(1);
+  const [scale, setScale] = useState(() => document.documentElement.clientWidth / MOBILE_BASE_WIDTH);
   const home = useHomeData();
   const failed = useHomeFailed();
   useEffect(() => {
@@ -36,12 +47,6 @@ function MobileFrame() {
 }
 
 export default function App() {
-  return (
-    <>
-      <MobileFrame />
-      <div className="hidden lg:block">
-        <DesktopPage />
-      </div>
-    </>
-  );
+  const desktop = useSyncExternalStore(subscribeToViewport, isDesktop);
+  return desktop ? <DesktopPage /> : <MobileFrame />;
 }

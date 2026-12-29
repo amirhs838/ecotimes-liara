@@ -67,7 +67,7 @@
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url('https://static.figma.com/font/Arimo_wght__1') format('woff2');
+  src: url('../../petro/public/fonts/Arimo-Bold.woff2') format('woff2');
 }
 
 @font-face {
@@ -75,7 +75,7 @@
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url('https://static.figma.com/font/InknutAntiqua-Bold_2') format('woff2');
+  src: url('../../petro/public/fonts/InknutAntiqua-Bold.woff2') format('woff2');
 }
 
 @font-face {
@@ -83,7 +83,7 @@
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url('/fonts/Inter.ttf') format('truetype');
+  src: url('../../petro/public/fonts/Inter-Bold.woff2') format('woff2');
 }
 
 @font-face {
@@ -91,5 +91,5 @@
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url('/fonts/Inter.ttf') format('truetype');
+  src: url('../../petro/public/fonts/Inter-Medium.woff2') format('woff2');
 }

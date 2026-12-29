@@ -1,5 +1,5 @@
-﻿import advertiseImage from "./imports/DivScrollSpyContainer/9c3bea2ab16af8de0d4b67b15f6646a6b15243bc.png";
-import wallexImage from "./imports/DivScrollSpyContainer/6334ff254527b64d0a4b3e95213654683cd6fabe.png";
+﻿import advertiseImage from "./imports/DivScrollSpyContainer/9c3bea2ab16af8de0d4b67b15f6646a6b15243bc.home.webp";
+import wallexImage from "./imports/DivScrollSpyContainer/6334ff254527b64d0a4b3e95213654683cd6fabe.home.webp";
 import coinBtcImage from "./imports/DivScrollSpyContainer/c05bf090b9669767870e5de4641445ccc4eb261c.png";
 import coinEthImage from "./imports/DivScrollSpyContainer/ba64993282e1849c68688dc61507ba8d638efc1d.png";
 import coinBnbImage from "./imports/DivScrollSpyContainer/ea96dd87c4daee1c1c7de083c6be3f74487bd602.png";
@@ -7,7 +7,7 @@ import coinXrpImage from "./imports/DivScrollSpyContainer/072c287437aa52016c1b5a
 import coinSolImage from "./imports/DivScrollSpyContainer/13fc82c7bdbbc2e1b4ebef690ef9ba20e913a018.png";
 import coinTrxImage from "./imports/DivScrollSpyContainer/coin-5.png";
 import coinHypeImage from "./imports/DivScrollSpyContainer/coin-6.png";
-import logoImage from "./imports/DivScrollSpyContainer/logo.png";
+import logoImage from "./imports/DivScrollSpyContainer/logo.home.webp";
 import type { ReactNode } from "react";
 import { useState } from "react";
 import { API_URL, absoluteAsset, articleUrl, type HomePost, type NavItem } from "./lib/api";
@@ -15,6 +15,7 @@ import { useHomeData, useHomeFailed, useMarket } from "./lib/use-home-data";
 import TickerMarquee from "./TickerMarquee";
 import LoadingScreen from "./LoadingScreen";
 import AutoPlayVideo from "./AutoPlayVideo";
+import HomeImage from "./HomeImage";
 
 const tickerSymbols = ["BTC", "ETH", "BNB", "XRP", "SOL", "TRX", "HYPE"];
 
@@ -97,13 +98,11 @@ function PostImage({
   const src = absoluteAsset(post.imageUrl);
   if (!src) return <div className={`${className} bg-[#f4f5f6]`} aria-label={post.imageAlt} />;
   return (
-    <img
+    <HomeImage
       alt={post.imageAlt}
       className={`${className} object-cover`}
       src={src}
-      loading={eager ? "eager" : "lazy"}
-      decoding={eager ? "sync" : "async"}
-      {...(eager ? { fetchPriority: "high" as const } : {})}
+      priority={eager}
     />
   );
 }
@@ -293,7 +292,7 @@ function DesktopPage() {
                 <StoryLink block href={articleUrl(heroVideo.href)}>
                   <div className="relative overflow-hidden rounded-[6px] bg-[#000e2c]">
                     {heroVideo.isUploadedVideo ? (
-                      <AutoPlayVideo className="aspect-video w-full" post={heroVideo} />
+                      <AutoPlayVideo className="relative aspect-video w-full" post={heroVideo} />
                     ) : (
                       <>
                         <PostImage className="aspect-video w-full" post={heroVideo} />
@@ -396,7 +395,7 @@ function DesktopPage() {
                     </div>
                   )}
                   <div className="mt-5 flex items-center gap-3 text-[14px] font-bold">
-                    <StoryLink href={`${API_URL}/category/magazine`}>بیشتر بخوانید</StoryLink>
+                    <StoryLink href={`${API_URL}/category/magazine`}>مطالب مجله اکو تایمز</StoryLink>
                     <span className="grid size-8 place-items-center rounded-full bg-[#09090b] text-white">←</span>
                   </div>
                 </div>

@@ -59,7 +59,21 @@ function toHomePost(p: any): HomePost {
   };
 }
 
-const postInclude = {
+const postSelect = {
+  id: true,
+  title: true,
+  lead: true,
+  kicker: true,
+  publishedAt: true,
+  slug: true,
+  hasOwnPage: true,
+  homeImageAlt: true,
+  views: true,
+  videoUrl: true,
+  videoType: true,
+  videoDuration: true,
+  homepageVideoType: true,
+  homepageVideoUrl: true,
   category: { select: { name: true, slug: true } },
   homeImage: { select: { url: true } },
 } as const;
@@ -83,7 +97,7 @@ export async function getLatestVideoPosts(limit = 5): Promise<HomePost[]> {
     where: { ...publishedWhere(), videoUrl: { not: null } },
     orderBy: { publishedAt: "desc" },
     take: limit,
-    include: postInclude,
+    select: postSelect,
   });
   return posts.map(toHomePost);
 }
@@ -99,7 +113,7 @@ export async function getHomeSectionPosts(key: string): Promise<HomePost[]> {
       const manual = await db.sectionPlacement.findMany({
         where: { sectionId: section.id, post: publishedWhere() },
         orderBy: { position: "asc" },
-        include: { post: { include: postInclude } },
+        select: { post: { select: postSelect } },
       });
       if (manual.length > 0) return manual.map((pl) => toHomePost(pl.post));
     }
@@ -112,7 +126,7 @@ export async function getHomeSectionPosts(key: string): Promise<HomePost[]> {
       post: publishedWhere(),
     },
     orderBy: { position: "asc" },
-    include: { post: { include: postInclude } },
+    select: { post: { select: postSelect } },
   });
   return placements.map((pl) => toHomePost(pl.post));
 }
@@ -123,7 +137,7 @@ export async function getLatestPosts(limit = 4): Promise<HomePost[]> {
     where: publishedWhere(),
     orderBy: { publishedAt: "desc" },
     take: limit,
-    include: postInclude,
+    select: postSelect,
   });
   return posts.map(toHomePost);
 }
@@ -134,7 +148,7 @@ export async function getMostViewedPosts(limit = 5): Promise<HomePost[]> {
     where: publishedWhere(),
     orderBy: [{ views: "desc" }, { publishedAt: "desc" }],
     take: limit,
-    include: postInclude,
+    select: postSelect,
   });
   return posts.map(toHomePost);
 }

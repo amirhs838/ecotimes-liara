@@ -7,7 +7,7 @@ import imgTimthumbPhp4 from "./13fc82c7bdbbc2e1b4ebef690ef9ba20e913a018.png";
 import imgTimthumbPhp5 from "./coin-5.png";
 import imgTimthumbPhp6 from "./coin-6.png";
 import imgRectangle1 from "./1f369ec9c752c5ebe514f523bde92d9cca2d8186.png";
-import imgChatGptImageAug62026011630Pm1 from "./f0bc7b6eb0394faadd792ee110aef1c4d491a399.png";
+import imgChatGptImageAug62026011630Pm1 from "./f0bc7b6eb0394faadd792ee110aef1c4d491a399.home.webp";
 import imgModernaHqApJt2608041785874475703HpMain16X9Jpg from "./47a2a67f4f2837b8636b645b748e016e996b8314.png";
 import imgCyclosporiasisGtyGmh2608031785774719590HpMain16X9Jpg from "./5a079c71bdc9cc31fa323f7aa572956db3f22727.png";
 import imgMarineOneTrumpGtyBh2608051785956524669HpMain16X9Jpg from "./7ec078a70741686ed79bfc5397debeaf7e45afe5.png";
@@ -15,16 +15,16 @@ import imgAlexMurdaugh2HtGmh2606291782748529819HpMain16X9Jpg from "./a4e9d7a9d62
 import imgPirro1GtyGmh2608031785790335622HpMain16X9Jpg from "./b6c48806909862cbb8a52c56fa301365073a2662.png";
 import imgAnthropicGtyJef2607311785503555591HpMain16X9Jpg from "./5b32298064da7b3e45f20313ad4e3f961a80c02b.png";
 import img260805Abcnlp430VibeCheckHpMain16X9Jpg from "./c68f4f0be23326ed17de4525253731cb88f7cdda.png";
-import imgImage4 from "./9d53ac9910409df7a9240d849a4bfefbd5419418.png";
+import imgImage4 from "./9d53ac9910409df7a9240d849a4bfefbd5419418.home.webp";
 import img260805Abcnlp430SpiralHpMain16X9Jpg from "./6d48b2e124f6406b1a9cac2d6c8762d12b5b199d.png";
 import img260805Gma3Yeonjun1HpMain16X9Jpg from "./97f92a52e6ee7c160c6efcc5075091f08d7ccddf.png";
-import imgImage2 from "./c213c5301dd8bd789a83050bbe87cd86b91b916f.png";
-import img from "./48f91a8cb84a3336a75764a4715ae0f6f49026a5.png";
+import imgImage2 from "./c213c5301dd8bd789a83050bbe87cd86b91b916f.home.webp";
+import img from "./48f91a8cb84a3336a75764a4715ae0f6f49026a5.home.webp";
 import imgElSayed11ApGmh2608051785943198676HpMain16X9Jpg from "./bf41736ae5a0e090ce95ba71f1fd7f7b7a137c1a.png";
 import imgElSayed10ApGmh2608051785943199095HpMain16X9Jpg from "./e3d923e2d4264cb7f5d7927105c246c7f1396613.png";
 import imgElSayed7ApGmh2608051785942592371HpMain16X9Jpg from "./3538b62f506278deac80220dce6d979fcb279556.png";
-import imgPromoHomepageApp311774645598540HpMainJpg from "./9c3bea2ab16af8de0d4b67b15f6646a6b15243bc.png";
-import imgDwstHtJt2608051785961216746HpMain16X9Jpg from "./6334ff254527b64d0a4b3e95213654683cd6fabe.png";
+import imgPromoHomepageApp311774645598540HpMainJpg from "./9c3bea2ab16af8de0d4b67b15f6646a6b15243bc.home.webp";
+import imgDwstHtJt2608051785961216746HpMain16X9Jpg from "./6334ff254527b64d0a4b3e95213654683cd6fabe.home.webp";
 import imgMdCrash1HtGmh2608051785961626040HpMainSquareJpg from "./0a57b56d5863c25159cde44728c21dfe46688eb1.png";
 import imgPirro1GtyGmh2608031785790335622HpMainSquareJpg from "./06a12c4088a414b34652477f501112976622487a.png";
 import imgModernaHqApJt2608041785874475703HpMainSquareJpg from "./5ebfcbea5b4121c2a3f40be1905ded5f15f8330c.png";
@@ -36,14 +36,15 @@ import imgFire4ApGmh2608051785938141886HpEmbedSl16X9TJpg from "./e7b819ab3fbf8af
 import imgFire5GtyGmh2608051785938142332HpEmbedSl16X9TJpg from "./b37d429ee7d8375ebb4f33904b24096fe3ff35c3.png";
 import imgFire1ApGmh2608051785938141462HpEmbedSl16X9TJpg from "./701a8229b01625d046449a82f68b657c4e48a84f.png";
 import imgFire3GtyGmh2608051785938142778HpEmbedSl16X9TJpg from "./723884ecb125e94828d6870c0c6de46d2dbd6a7a.png";
-import imgAbcnLogo from "./5ebe0a821e4b54a4e643c895ba1be6a544f83528.png";
-import imgLogo from "./logo.png";
+import imgAbcnLogo from "./5ebe0a821e4b54a4e643c895ba1be6a544f83528.home.webp";
+import imgLogo from "./logo.home.webp";
 import { imgIFaLight, imgIFaLight1, imgRectangle } from "./svg-4phsu";
-import { createContext, useContext, useState, type ReactNode } from "react";
+import { createContext, useContext, useRef, useState, type ReactNode } from "react";
 import { API_URL, absoluteAsset, articleUrl, type NavItem } from "@/lib/api";
 import { useHomeData, useMarket, useMobileHome } from "@/lib/use-home-data";
 import TickerMarquee from "@/TickerMarquee";
 import AutoPlayVideo from "@/AutoPlayVideo";
+import HomeImage from "@/HomeImage";
 
 const MobileGalleryContext = createContext<{
   index: number;
@@ -661,10 +662,10 @@ function DivPcCvU() {
 function ClipPathGroup({ hidden = false, bare = false }: { hidden?: boolean; bare?: boolean }) {
   const d = useMobileHome();
   return (
-    <div className={`col-1 grid-cols-[max-content] grid-rows-[max-content] inline-grid ${bare ? "" : "ml-[15.23px] mt-[127px]"} place-items-start relative row-1 ${hidden ? "invisible" : ""}`} data-name="Clip path group" onClick={() => { const href = articleUrl(d?.hero?.href ?? null); if (href) window.location.href = href; }}>
+    <div className={`col-1 grid-cols-[max-content] grid-rows-[max-content] inline-grid ${bare ? "" : "ml-[15.23px] mt-[127px]"} place-items-start relative row-1 ${hidden ? "invisible" : ""}`} data-name="Clip path group">
       <div className="col-1 h-[211.083px] mask-alpha mask-intersect mask-no-clip mask-no-repeat mask-position-[-0.766px_-0.38px] mask-size-[360.547px_211.083px] ml-[0.77px] mt-[0.38px] relative row-1 w-[360.547px]" style={{ maskImage: `url("${imgRectangle}")` }} data-name="Rectangle">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <img alt={d?.hero?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" src={absoluteAsset(d?.hero?.imageUrl) ?? imgRectangle1} />
+          <HomeImage alt={d?.hero?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" src={absoluteAsset(d?.hero?.imageUrl) ?? imgRectangle1} width={720} height={422} priority />
         </div>
       </div>
     </div>
@@ -700,9 +701,9 @@ function H2AbcnewsRssource112435326Headline() {
     <div className="content-stretch flex flex-col items-start overflow-clip relative shrink-0 w-full" data-name="h2#abcnews-rssource-112435326headline">
       <div className="min-h-[52px] relative shrink-0 w-[330px]" data-name="قدرت‌بنیان؛ پارادایم تازه برای حکمرانی فناوری ایران">
         <div className="[word-break:break-word] flex flex-col font-['IRANSansX:Bold',sans-serif] w-full justify-center leading-[0] not-italic text-[#141618] text-[22.1px] text-right">
-          <p className="leading-[28px]" dir="auto">
+          <h2 className="leading-[28px]" dir="auto">
             {d?.hero?.title ?? "قدرت‌بنیان؛ پارادایم تازه برای حکمرانی فناوری ایران"}
-          </p>
+          </h2>
         </div>
       </div>
     </div>
@@ -710,9 +711,8 @@ function H2AbcnewsRssource112435326Headline() {
 }
 
 function DivCjafl() {
-  const d = useMobileHome();
   return (
-    <div className="content-stretch flex flex-col min-h-[74px] items-end relative shrink-0 w-full" data-name="div.CJAFL" onClick={() => { const href = articleUrl(d?.hero?.href ?? null); if (href) window.location.href = href; }}>
+    <div className="content-stretch flex flex-col min-h-[74px] items-end relative shrink-0 w-full" data-name="div.CJAFL">
       <DivAbcnewsRssource112435326Tags />
       <H2AbcnewsRssource112435326Headline />
     </div>
@@ -769,20 +769,30 @@ function DivQghKvMargin({ hidden = false, bare = false }: { hidden?: boolean; ba
 // Hero card (image + text block). The gray box now grows with the text
 // instead of being a fixed-height SVG, so long titles/leads stay inside it.
 function HeroCard({ loading }: { loading: boolean }) {
+  const d = useMobileHome();
+  const href = articleUrl(d?.hero?.href ?? null);
+  const Card = href ? "a" : "div";
   return (
-    <div className="col-1 ml-[15.5px] mt-[126.5px] relative row-1 w-[361px] overflow-hidden rounded-[6px] bg-[#f4f5f6]" data-name="hero-card">
+    <Card href={href ?? undefined} className="col-1 ml-[15.5px] mt-[126.5px] relative row-1 w-[361px] overflow-hidden rounded-[6px] bg-[#f4f5f6] no-underline focus-visible:outline-2 focus-visible:outline-[#990108]" data-name="hero-card">
       <ClipPathGroup bare hidden={loading} />
       <DivQghKvMargin bare hidden={loading} />
-    </div>
+    </Card>
   );
 }
 
 function HeaderGroup() {
   const home = useHomeData();
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
   const nav: NavItem[] = home?.nav ?? [];
   return (
-    <div className="grid-cols-[max-content] grid-rows-[max-content] inline-grid leading-[0] place-items-start relative shrink-0 w-[390px] sticky top-0 z-40" data-name="Group.header">
+    <div className="grid-cols-[max-content] grid-rows-[max-content] inline-grid leading-[0] place-items-start relative shrink-0 w-[390px] sticky top-0 z-40" data-name="Group.header"
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && menuOpen) {
+          setMenuOpen(false);
+          menuButton.current?.focus();
+        }
+      }}>
       <div className="col-1 h-[72px] ml-0 mt-0 relative row-1 w-[390px]" data-name="Vector">
         <svg className="absolute block inset-0 size-full" fill="none" height="72" preserveAspectRatio="none" viewBox="0 0 390 72" width="390">
           <path d="M390 0H0V72H390V0Z" fill="#C93035" id="Vector" />
@@ -817,29 +827,32 @@ function HeaderGroup() {
           </div>
         </div>
       </div>
-<div className="col-1 h-0 ml-[351.41px] mt-[26.96px] relative row-1 w-[22.682px]" data-name="Vector" onClick={() => setMenuOpen((v) => !v)}>
+      <div className="col-1 h-0 ml-[351.41px] mt-[26.96px] relative row-1 w-[22.682px]" data-name="Vector" aria-hidden="true">
         <div className="absolute inset-[-1.35px_0]">
           <svg className="block size-full" fill="none" height="2.70833" preserveAspectRatio="none" viewBox="0 0 22.6823 2.70833" width="22.6823">
             <path d="M0 1.35417H22.6823" id="Vector" stroke="white" strokeWidth="2.70833" />
           </svg>
         </div>
       </div>
-      <div className="col-1 h-0 ml-[351.41px] mt-[35.77px] relative row-1 w-[22.682px]" data-name="Vector" onClick={() => setMenuOpen((v) => !v)}>
+      <div className="col-1 h-0 ml-[351.41px] mt-[35.77px] relative row-1 w-[22.682px]" data-name="Vector" aria-hidden="true">
         <div className="absolute inset-[-1.35px_0]">
           <svg className="block size-full" fill="none" height="2.70833" preserveAspectRatio="none" viewBox="0 0 22.6823 2.70833" width="22.6823">
             <path d="M0 1.35417H22.6823" id="Vector" stroke="white" strokeWidth="2.70833" />
           </svg>
         </div>
       </div>
-      <div className="col-1 h-0 ml-[351.41px] mt-[44.57px] relative row-1 w-[22.682px]" data-name="Vector" onClick={() => setMenuOpen((v) => !v)}>
+      <div className="col-1 h-0 ml-[351.41px] mt-[44.57px] relative row-1 w-[22.682px]" data-name="Vector" aria-hidden="true">
         <div className="absolute inset-[-1.35px_0]">
           <svg className="block size-full" fill="none" height="2.70833" preserveAspectRatio="none" viewBox="0 0 22.6823 2.70833" width="22.6823">
             <path d="M0 1.35417H22.6823" id="Vector" stroke="white" strokeWidth="2.70833" />
           </svg>
         </div>
       </div>
+      <button ref={menuButton} type="button" className="absolute left-[341px] top-[14px] size-11 rounded-sm focus-visible:outline-2 focus-visible:outline-white"
+        aria-label="منو" aria-expanded={menuOpen} aria-controls={menuOpen ? "home-mobile-menu" : undefined}
+        onClick={() => setMenuOpen((value) => !value)} />
       {menuOpen && (
-        <div className="absolute left-0 right-0 top-[72px] z-50 bg-white shadow-xl" data-name="mobile-menu" dir="rtl" onClick={() => setMenuOpen(false)}>
+        <div className="absolute left-0 right-0 top-[72px] z-50 bg-white shadow-xl" id="home-mobile-menu" data-name="mobile-menu" dir="rtl" onClick={() => setMenuOpen(false)}>
           <div className="grid grid-cols-2 gap-x-4 gap-y-1 px-5 py-4">
             {nav.map((item) => (
               <a
@@ -885,14 +898,13 @@ function AbcNewsLiveAbcMl2502101739199021469HpMain16X9Jpg() {
       <div className="absolute h-[211px] left-[-6px] top-0 w-[374px]" data-name="ChatGPT Image Aug 6, 2026, 01_16_30 PM 1">
         {d?.video?.isUploadedVideo ? (
           <>
-            <img alt="" aria-hidden="true" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgChatGptImageAug62026011630Pm1} />
-            <AutoPlayVideo post={d.video} />
+            <AutoPlayVideo post={d.video} fallbackPoster={imgChatGptImageAug62026011630Pm1} />
             <div className="absolute content-stretch flex inset-0 items-center justify-center pointer-events-none" data-name="div.MediaPlaceholder__Overlay">
               <PlayVideo />
             </div>
           </>
         ) : (
-          <img alt={d?.video?.imageAlt ?? ""} className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={absoluteAsset(d?.video?.imageUrl) ?? imgChatGptImageAug62026011630Pm1} />
+          <HomeImage alt={d?.video?.imageAlt ?? ""} className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={absoluteAsset(d?.video?.imageUrl) ?? imgChatGptImageAug62026011630Pm1} />
         )}
       </div>
     </div>
@@ -1109,7 +1121,7 @@ function ModernaHqApJt2608041785874475703HpMain16X9Jpg() {
   return (
     <div className="h-[85.52px] relative shrink-0 w-[152.03px]" data-name="moderna-hq-ap-jt-260804_1785874475703_hpMain_16x9.jpg">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt={d?.grid[0]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" src={absoluteAsset(d?.grid[0]?.imageUrl) ?? imgModernaHqApJt2608041785874475703HpMain16X9Jpg} />
+        <HomeImage alt={d?.grid[0]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" src={absoluteAsset(d?.grid[0]?.imageUrl) ?? imgModernaHqApJt2608041785874475703HpMain16X9Jpg} />
       </div>
     </div>
   );
@@ -1216,7 +1228,7 @@ function CyclosporiasisGtyGmh2608031785774719590HpMain16X9Jpg() {
   return (
     <div className="h-[85.52px] relative shrink-0 w-[152.03px]" data-name="cyclosporiasis-gty-gmh-260803_1785774719590_hpMain_16x9.jpg">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt={d?.grid[1]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" src={absoluteAsset(d?.grid[1]?.imageUrl) ?? imgCyclosporiasisGtyGmh2608031785774719590HpMain16X9Jpg} />
+        <HomeImage alt={d?.grid[1]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" src={absoluteAsset(d?.grid[1]?.imageUrl) ?? imgCyclosporiasisGtyGmh2608031785774719590HpMain16X9Jpg} />
       </div>
     </div>
   );
@@ -1321,7 +1333,7 @@ function MarineOneTrumpGtyBh2608051785956524669HpMain16X9Jpg() {
   return (
     <div className="h-[85.52px] relative shrink-0 w-[152.03px]" data-name="Marine-one-trump-gty-bh-260805_1785956524669_hpMain_16x9.jpg">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt={d?.grid[2]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" src={absoluteAsset(d?.grid[2]?.imageUrl) ?? imgMarineOneTrumpGtyBh2608051785956524669HpMain16X9Jpg} />
+        <HomeImage alt={d?.grid[2]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" src={absoluteAsset(d?.grid[2]?.imageUrl) ?? imgMarineOneTrumpGtyBh2608051785956524669HpMain16X9Jpg} />
       </div>
     </div>
   );
@@ -1426,7 +1438,7 @@ function AlexMurdaugh2HtGmh2606291782748529819HpMain16X9Jpg() {
   return (
     <div className="h-[85.52px] relative shrink-0 w-[152.03px]" data-name="Alex-Murdaugh-2-ht-gmh-260629_1782748529819_hpMain_16x9.jpg">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt={d?.grid[3]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" src={absoluteAsset(d?.grid[3]?.imageUrl) ?? imgAlexMurdaugh2HtGmh2606291782748529819HpMain16X9Jpg} />
+        <HomeImage alt={d?.grid[3]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" src={absoluteAsset(d?.grid[3]?.imageUrl) ?? imgAlexMurdaugh2HtGmh2606291782748529819HpMain16X9Jpg} />
       </div>
     </div>
   );
@@ -1531,7 +1543,7 @@ function Pirro1GtyGmh2608031785790335622HpMain16X9Jpg() {
   return (
     <div className="h-[85.52px] relative shrink-0 w-[152.03px]" data-name="pirro-1-gty-gmh-260803_1785790335622_hpMain_16x9.jpg">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt={d?.grid[4]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" src={absoluteAsset(d?.grid[4]?.imageUrl) ?? imgPirro1GtyGmh2608031785790335622HpMain16X9Jpg} />
+        <HomeImage alt={d?.grid[4]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" src={absoluteAsset(d?.grid[4]?.imageUrl) ?? imgPirro1GtyGmh2608031785790335622HpMain16X9Jpg} />
       </div>
     </div>
   );
@@ -1636,7 +1648,7 @@ function AnthropicGtyJef2607311785503555591HpMain16X9Jpg() {
   return (
     <div className="h-[85.52px] relative shrink-0 w-[152.03px]" data-name="anthropic-gty-jef-260731_1785503555591_hpMain_16x9.jpg">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt={d?.grid[5]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" src={absoluteAsset(d?.grid[5]?.imageUrl) ?? imgAnthropicGtyJef2607311785503555591HpMain16X9Jpg} />
+        <HomeImage alt={d?.grid[5]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" src={absoluteAsset(d?.grid[5]?.imageUrl) ?? imgAnthropicGtyJef2607311785503555591HpMain16X9Jpg} />
       </div>
     </div>
   );
@@ -2030,13 +2042,13 @@ function Component260805Abcnlp430VibeCheckHpMain16X9Jpg() {
   return (
     <div className="absolute aspect-[152.02999877929688/85.5199966430664] bottom-0 left-0 overflow-clip top-0" data-name="260805_abcnlp_430_vibe_check_hpMain_16x9.jpg">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt="" className="absolute left-0 max-w-none size-full top-0" src={img260805Abcnlp430VibeCheckHpMain16X9Jpg} />
+        <HomeImage alt="" className="absolute left-0 max-w-none size-full top-0" src={img260805Abcnlp430VibeCheckHpMain16X9Jpg} />
       </div>
       <div className="absolute h-[86px] left-[0.03px] top-[-0.26px] w-[152px]" data-name="image 4">
         {d?.videos[0]?.isUploadedVideo ? (
           <AutoPlayVideo post={d.videos[0]} />
         ) : (
-          <img alt={d?.videos[0]?.imageAlt ?? ""} className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={absoluteAsset(d?.videos[0]?.imageUrl) ?? imgImage4} />
+          <HomeImage alt={d?.videos[0]?.imageAlt ?? ""} className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={absoluteAsset(d?.videos[0]?.imageUrl) ?? imgImage4} />
         )}
       </div>
       <DivVztd4 />
@@ -2136,7 +2148,7 @@ function Component260805Abcnlp430SpiralHpMain16X9Jpg() {
         {d?.videos[1]?.isUploadedVideo ? (
           <AutoPlayVideo post={d.videos[1]} />
         ) : (
-          <img alt={d?.videos[1]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" src={absoluteAsset(d?.videos[1]?.imageUrl) ?? img260805Abcnlp430SpiralHpMain16X9Jpg} />
+          <HomeImage alt={d?.videos[1]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" src={absoluteAsset(d?.videos[1]?.imageUrl) ?? img260805Abcnlp430SpiralHpMain16X9Jpg} />
         )}
       </div>
     </div>
@@ -2284,7 +2296,7 @@ function Component260805Gma3Yeonjun1HpMain16X9Jpg() {
         {d?.videos[2]?.isUploadedVideo ? (
           <AutoPlayVideo post={d.videos[2]} />
         ) : (
-          <img alt={d?.videos[2]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" src={absoluteAsset(d?.videos[2]?.imageUrl) ?? img260805Gma3Yeonjun1HpMain16X9Jpg} />
+          <HomeImage alt={d?.videos[2]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" src={absoluteAsset(d?.videos[2]?.imageUrl) ?? img260805Gma3Yeonjun1HpMain16X9Jpg} />
         )}
       </div>
     </div>
@@ -2680,7 +2692,7 @@ function BoxVideoRow({ index }: { index: number }) {
         {v?.isUploadedVideo ? (
           <AutoPlayVideo post={v} />
         ) : (
-          <img alt={v?.imageAlt ?? ""} className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={absoluteAsset(v?.imageUrl) ?? imgImage4} />
+          <HomeImage alt={v?.imageAlt ?? ""} className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={absoluteAsset(v?.imageUrl) ?? imgImage4} />
         )}
       </div>
               <div className="absolute content-stretch flex inset-[31.27px_76.01px_8.48px_8px] items-end" data-name="div.VZTD">
@@ -2806,7 +2818,7 @@ function DivImageWrapper1() {
         {d?.videos[0]?.isUploadedVideo ? (
           <AutoPlayVideo post={d.videos[0]} />
         ) : (
-          <img alt={d?.videos[0]?.imageAlt ?? ""} className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={absoluteAsset(d?.videos[0]?.imageUrl) ?? imgImage2} />
+          <HomeImage alt={d?.videos[0]?.imageAlt ?? ""} className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={absoluteAsset(d?.videos[0]?.imageUrl) ?? imgImage2} />
         )}
       </div>
     </div>
@@ -2966,7 +2978,7 @@ function Component() {
   const d = useMobileHome();
   return (
     <div className="h-[436px] relative bg-white shadow-[0px_25px_50px_-12px_rgba(0,0,0,0.35)] shrink-0 w-[291px]" data-name="تست" onClick={() => { const href = articleUrl(d?.magazine[0]?.href ?? null); if (href) window.location.href = href; }}>
-      <img alt={d?.magazine[0]?.imageAlt ?? ""} className="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src={absoluteAsset(d?.magazine[0]?.imageUrl) ?? img} />
+      <HomeImage alt={d?.magazine[0]?.imageAlt ?? ""} className="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src={absoluteAsset(d?.magazine[0]?.imageUrl) ?? img} />
     </div>
   );
 }
@@ -2990,7 +3002,7 @@ function DivFlex() {
 function SpanTextZinc1() {
   return (
     <div className="[word-break:break-word] font-['IRANSansX:Bold',sans-serif] h-[16.5px] leading-[0] not-italic relative shrink-0 tracking-[1.98px] uppercase w-[60.42px]" data-name="span.text-zinc-500">
-      <div className="-translate-y-1/2 absolute flex flex-col justify-center right-[212px] text-[#71717b] text-[14px] top-[7.44px] translate-x-full w-[212px]">
+      <div className="-translate-y-1/2 absolute flex flex-col justify-center right-[212px] text-[#6a6a73] text-[14px] top-[7.44px] translate-x-full w-[212px]">
         <p className="leading-[16.5px]" dir="auto">
           MONTHLY EDITION
         </p>
@@ -3219,7 +3231,7 @@ function AInlineFlex() {
     <a className="content-stretch flex gap-[10px] items-center no-underline pt-[12px] relative shrink-0" data-name="a.inline-flex" href={`${API_URL}/category/magazine`}>
       <div className="[word-break:break-word] flex flex-col font-['IRANSansX:Bold',sans-serif] h-[28px] justify-center leading-[0] not-italic relative shrink-0 text-[#09090b] text-[14px] text-right w-[118px]">
         <p className="leading-[20px]" dir="auto">
-          بیشتر بخوانید
+          مطالب مجله اکو تایمز
         </p>
       </div>
       <SpanW />
@@ -3398,7 +3410,7 @@ function ElSayed11ApGmh2608051785943198676HpMain16X9Jpg() {
   return (
     <div className="absolute aspect-[362/203.6300048828125] bottom-0 left-0 top-0" data-name="El-Sayed-11-ap-gmh-260805_1785943198676_hpMain_16x9.jpg" onClick={() => { const href = articleUrl(d?.digital[0]?.href ?? null); if (href) window.location.href = href; }}>
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt={d?.digital[0]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" src={absoluteAsset(d?.digital[0]?.imageUrl) ?? imgElSayed11ApGmh2608051785943198676HpMain16X9Jpg} />
+        <HomeImage alt={d?.digital[0]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" src={absoluteAsset(d?.digital[0]?.imageUrl) ?? imgElSayed11ApGmh2608051785943198676HpMain16X9Jpg} />
       </div>
     </div>
   );
@@ -3574,7 +3586,7 @@ function ElSayed10ApGmh2608051785943199095HpMain16X9Jpg() {
   return (
     <div className="h-[85.52px] relative shrink-0 w-[152.03px]" data-name="El-Sayed-10-ap-gmh-260805_1785943199095_hpMain_16x9.jpg" onClick={() => { const href = articleUrl(d?.digital[1]?.href ?? null); if (href) window.location.href = href; }}>
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt={d?.digital[1]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" src={absoluteAsset(d?.digital[1]?.imageUrl) ?? imgElSayed10ApGmh2608051785943199095HpMain16X9Jpg} />
+        <HomeImage alt={d?.digital[1]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" src={absoluteAsset(d?.digital[1]?.imageUrl) ?? imgElSayed10ApGmh2608051785943199095HpMain16X9Jpg} />
       </div>
     </div>
   );
@@ -3693,7 +3705,7 @@ function ElSayed7ApGmh2608051785942592371HpMain16X9Jpg() {
   return (
     <div className="h-[85.52px] relative shrink-0 w-[152.03px]" data-name="El-Sayed-7-ap-gmh-260805_1785942592371_hpMain_16x9.jpg" onClick={() => { const href = articleUrl(d?.digital[2]?.href ?? null); if (href) window.location.href = href; }}>
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt={d?.digital[2]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" src={absoluteAsset(d?.digital[2]?.imageUrl) ?? imgElSayed7ApGmh2608051785942592371HpMain16X9Jpg} />
+        <HomeImage alt={d?.digital[2]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" src={absoluteAsset(d?.digital[2]?.imageUrl) ?? imgElSayed7ApGmh2608051785942592371HpMain16X9Jpg} />
       </div>
     </div>
   );
@@ -3778,7 +3790,7 @@ function DivGerEc2() {
 function PromoHomepageApp311774645598540HpMainJpg() {
   return (
     <div className="aspect-[360/271] relative shrink-0 w-full" data-name="Promo_Homepage-App_3-1_1774645598540_hpMain.jpg">
-      <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgPromoHomepageApp311774645598540HpMainJpg} />
+      <HomeImage alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgPromoHomepageApp311774645598540HpMainJpg} />
     </div>
   );
 }
@@ -3810,7 +3822,7 @@ function DivLiAe21() {
       <div className="h-[297px] overflow-clip relative rounded-tl-[6px] rounded-tr-[6px] shrink-0 w-full z-[1]" data-name="div.GpQCA">
         <a className="block h-full w-full" href={articleUrl(ad?.href ?? null) ?? "#"}>
           {ad && absoluteAsset(ad.imageUrl) ? (
-            <img alt={ad.imageAlt} className="absolute inset-0 max-w-none object-cover size-full" src={absoluteAsset(ad.imageUrl)} />
+            <HomeImage alt={ad.imageAlt} className="absolute inset-0 max-w-none object-cover size-full" src={absoluteAsset(ad.imageUrl)} />
           ) : (
             <DivFvQlf12 />
           )}
@@ -3827,7 +3839,7 @@ function DivGerEc3() {
 function DwstHtJt2608051785961216746HpMain16X9Jpg() {
   return (
     <div className="absolute aspect-[390/219.3800048828125] bottom-0 left-0 top-0" data-name="dwst-ht-jt-260805_1785961216746_hpMain_16x9.jpg">
-      <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgDwstHtJt2608051785961216746HpMain16X9Jpg} />
+      <HomeImage alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgDwstHtJt2608051785961216746HpMain16X9Jpg} />
     </div>
   );
 }
@@ -3919,7 +3931,7 @@ function DivLiAe22() {
       <a className="block w-full" href={articleUrl(ad?.href ?? null) ?? "#"}>
         {ad && absoluteAsset(ad.imageUrl) ? (
           <div className="h-[219.38px] relative shrink-0 w-full" data-name="div.FvQLF">
-            <img alt={ad.imageAlt} className="absolute inset-0 max-w-none object-cover size-full" src={absoluteAsset(ad.imageUrl)} />
+            <HomeImage alt={ad.imageAlt} className="absolute inset-0 max-w-none object-cover size-full" src={absoluteAsset(ad.imageUrl)} />
           </div>
         ) : (
           <DancingWithTheStarsTheNextProSendsHome2DancersAfterChemistryChallenge />
@@ -4025,7 +4037,7 @@ function MdCrash1HtGmh2608051785961626040HpMainSquareJpg() {
   return (
     <div className="relative shrink-0 size-[101.75px]" data-name="md-crash-1-ht-gmh-260805_1785961626040_hpMain_square.jpg">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt={d?.latestList[0]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" src={absoluteAsset(d?.latestList[0]?.imageUrl) ?? imgMdCrash1HtGmh2608051785961626040HpMainSquareJpg} />
+        <HomeImage alt={d?.latestList[0]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" src={absoluteAsset(d?.latestList[0]?.imageUrl) ?? imgMdCrash1HtGmh2608051785961626040HpMainSquareJpg} />
       </div>
     </div>
   );
@@ -4128,7 +4140,7 @@ function Pirro1GtyGmh2608031785790335622HpMainSquareJpg() {
   return (
     <div className="relative shrink-0 size-[101.75px]" data-name="pirro-1-gty-gmh-260803_1785790335622_hpMain_square.jpg">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt={d?.latestList[1]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" src={absoluteAsset(d?.latestList[1]?.imageUrl) ?? imgPirro1GtyGmh2608031785790335622HpMainSquareJpg} />
+        <HomeImage alt={d?.latestList[1]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" src={absoluteAsset(d?.latestList[1]?.imageUrl) ?? imgPirro1GtyGmh2608031785790335622HpMainSquareJpg} />
       </div>
     </div>
   );
@@ -4233,7 +4245,7 @@ function ModernaHqApJt2608041785874475703HpMainSquareJpg() {
   return (
     <div className="relative shrink-0 size-[101.75px]" data-name="moderna-hq-ap-jt-260804_1785874475703_hpMain_square.jpg">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt={d?.latestList[2]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" src={absoluteAsset(d?.latestList[2]?.imageUrl) ?? imgModernaHqApJt2608041785874475703HpMainSquareJpg} />
+        <HomeImage alt={d?.latestList[2]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" src={absoluteAsset(d?.latestList[2]?.imageUrl) ?? imgModernaHqApJt2608041785874475703HpMainSquareJpg} />
       </div>
     </div>
   );
@@ -4336,7 +4348,7 @@ function CandidaAurisGtyJef2608051785935833866HpMainSquareJpg() {
   return (
     <div className="relative shrink-0 size-[101.75px]" data-name="candida-auris-gty-jef-260805_1785935833866_hpMain_square.jpg">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt={d?.latestList[3]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" src={absoluteAsset(d?.latestList[3]?.imageUrl) ?? imgCandidaAurisGtyJef2608051785935833866HpMainSquareJpg} />
+        <HomeImage alt={d?.latestList[3]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" src={absoluteAsset(d?.latestList[3]?.imageUrl) ?? imgCandidaAurisGtyJef2608051785935833866HpMainSquareJpg} />
       </div>
     </div>
   );
@@ -4439,7 +4451,7 @@ function MarineOneTrumpGtyBh2608051785956524669HpMainSquareJpg() {
   return (
     <div className="relative shrink-0 size-[101.75px]" data-name="Marine-one-trump-gty-bh-260805_1785956524669_hpMain_square.jpg">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt={d?.latestList[4]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" src={absoluteAsset(d?.latestList[4]?.imageUrl) ?? imgMarineOneTrumpGtyBh2608051785956524669HpMainSquareJpg} />
+        <HomeImage alt={d?.latestList[4]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" src={absoluteAsset(d?.latestList[4]?.imageUrl) ?? imgMarineOneTrumpGtyBh2608051785956524669HpMainSquareJpg} />
       </div>
     </div>
   );
@@ -4542,7 +4554,7 @@ function WirestoryC5Cf0Ef4A260E6A517Fae615C08A1F8BSquareJpg() {
   return (
     <div className="relative shrink-0 size-[101.75px]" data-name="wirestory_c5cf0ef4a260e6a517fae615c08a1f8b_square.jpg">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt={d?.latestList[5]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" src={absoluteAsset(d?.latestList[5]?.imageUrl) ?? imgWirestoryC5Cf0Ef4A260E6A517Fae615C08A1F8BSquareJpg} />
+        <HomeImage alt={d?.latestList[5]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" src={absoluteAsset(d?.latestList[5]?.imageUrl) ?? imgWirestoryC5Cf0Ef4A260E6A517Fae615C08A1F8BSquareJpg} />
       </div>
     </div>
   );
@@ -4745,7 +4757,7 @@ function Fire2ApGmh2608051785938141032HpEmbedSl16X9TJpg() {
   return (
     <div className="absolute aspect-[362.0028381347656/203.9541778564453] bottom-[-0.33px] left-0 top-0" data-name="fire-2-ap-gmh-260805_1785938141032_hpEmbed_sl_16x9t.jpg">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt={d?.photos[0]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" src={absoluteAsset(d?.photos[0]?.imageUrl) ?? imgFire2ApGmh2608051785938141032HpEmbedSl16X9TJpg} />
+        <HomeImage alt={d?.photos[0]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" src={absoluteAsset(d?.photos[0]?.imageUrl) ?? imgFire2ApGmh2608051785938141032HpEmbedSl16X9TJpg} />
       </div>
     </div>
   );
@@ -4810,7 +4822,7 @@ function Fire4ApGmh2608051785938141886HpEmbedSl16X9TJpg() {
   return (
     <div className="absolute aspect-[362.0031433105469/203.94741821289062] bottom-[-0.32px] left-0 top-0" data-name="fire-4-ap-gmh-260805_1785938141886_hpEmbed_sl_16x9t.jpg">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt={d?.photos[1]?.imageAlt ?? ""} className="absolute h-[100.01%] left-0 max-w-none top-0 w-full object-cover" src={absoluteAsset(d?.photos[1]?.imageUrl) ?? imgFire4ApGmh2608051785938141886HpEmbedSl16X9TJpg} />
+        <HomeImage alt={d?.photos[1]?.imageAlt ?? ""} className="absolute h-[100.01%] left-0 max-w-none top-0 w-full object-cover" src={absoluteAsset(d?.photos[1]?.imageUrl) ?? imgFire4ApGmh2608051785938141886HpEmbedSl16X9TJpg} />
       </div>
     </div>
   );
@@ -4875,7 +4887,7 @@ function Fire5GtyGmh2608051785938142332HpEmbedSl16X9TJpg() {
   return (
     <div className="absolute aspect-[362.0016784667969/203.95631408691406] bottom-[-0.33px] left-0 top-0" data-name="fire-5-gty-gmh-260805_1785938142332_hpEmbed_sl_16x9t.jpg">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt={d?.photos[2]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" src={absoluteAsset(d?.photos[2]?.imageUrl) ?? imgFire5GtyGmh2608051785938142332HpEmbedSl16X9TJpg} />
+        <HomeImage alt={d?.photos[2]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" src={absoluteAsset(d?.photos[2]?.imageUrl) ?? imgFire5GtyGmh2608051785938142332HpEmbedSl16X9TJpg} />
       </div>
     </div>
   );
@@ -4940,7 +4952,7 @@ function Fire1ApGmh2608051785938141462HpEmbedSl16X9TJpg() {
   return (
     <div className="absolute aspect-[362.000732421875/203.95396423339844] bottom-[-0.33px] left-0 top-0" data-name="fire-1-ap-gmh-260805_1785938141462_hpEmbed_sl_16x9t.jpg">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt={d?.photos[3]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" src={absoluteAsset(d?.photos[3]?.imageUrl) ?? imgFire1ApGmh2608051785938141462HpEmbedSl16X9TJpg} />
+        <HomeImage alt={d?.photos[3]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" src={absoluteAsset(d?.photos[3]?.imageUrl) ?? imgFire1ApGmh2608051785938141462HpEmbedSl16X9TJpg} />
       </div>
     </div>
   );
@@ -5005,7 +5017,7 @@ function Fire3GtyGmh2608051785938142778HpEmbedSl16X9TJpg() {
   return (
     <div className="absolute aspect-[362/203.9499969482422] bottom-[-0.32px] left-0 top-0" data-name="fire-3-gty-gmh-260805_1785938142778_hpEmbed_sl_16x9t.jpg">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt={d?.photos[4]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" src={absoluteAsset(d?.photos[4]?.imageUrl) ?? imgFire3GtyGmh2608051785938142778HpEmbedSl16X9TJpg} />
+        <HomeImage alt={d?.photos[4]?.imageAlt ?? ""} className="absolute left-0 max-w-none size-full top-0 object-cover" src={absoluteAsset(d?.photos[4]?.imageUrl) ?? imgFire3GtyGmh2608051785938142778HpEmbedSl16X9TJpg} />
       </div>
     </div>
   );
@@ -5327,7 +5339,7 @@ function DivGerEc5() {
 function AbcnLogo() {
   return (
     <div className="h-[74px] relative shrink-0 w-[120px]" data-name="ABCN Logo">
-      <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAbcnLogo} />
+      <HomeImage alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAbcnLogo} />
     </div>
   );
 }
@@ -5610,7 +5622,7 @@ function DivVztd24() {
 function AYiFgv() {
   return (
     <div className="absolute bottom-[60px] content-stretch flex flex-col items-center left-0 top-0" data-name="a.YiFgv">
-      <div className="[word-break:break-word] flex flex-col font-['Inter:Medium',sans-serif] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[#e5e6e9] text-[10.7px] text-center tracking-[-0.24px] whitespace-nowrap">
+      <div className="[word-break:break-word] flex flex-col font-['Inter:Medium',sans-serif] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[#f6f6f8] text-[10.7px] text-center tracking-[-0.24px] whitespace-nowrap">
         <p className="leading-[12px]">Privacy Policy</p>
       </div>
     </div>
@@ -5620,7 +5632,7 @@ function AYiFgv() {
 function AYiFgv1() {
   return (
     <div className="absolute bottom-[60px] content-stretch flex flex-col items-center left-[83.92px] top-0" data-name="a.YiFgv">
-      <div className="[word-break:break-word] flex flex-col font-['Inter:Medium',sans-serif] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[#e5e6e9] text-[10.7px] text-center tracking-[-0.24px] whitespace-nowrap">
+      <div className="[word-break:break-word] flex flex-col font-['Inter:Medium',sans-serif] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[#f6f6f8] text-[10.7px] text-center tracking-[-0.24px] whitespace-nowrap">
         <p className="leading-[12px]">Terms of Use</p>
       </div>
     </div>
@@ -5638,7 +5650,7 @@ function AYiFgv3() {
 function AYiFgv4() {
   return (
     <div className="absolute bottom-[20px] content-stretch flex flex-col items-center left-0 top-[40px]" data-name="a.YiFgv">
-      <div className="[word-break:break-word] flex flex-col font-['Inter:Medium',sans-serif] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[#e5e6e9] text-[10.9px] text-center tracking-[-0.24px] whitespace-nowrap">
+      <div className="[word-break:break-word] flex flex-col font-['Inter:Medium',sans-serif] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[#f6f6f8] text-[10.9px] text-center tracking-[-0.24px] whitespace-nowrap">
         <p className="leading-[12px]">Image/Video Solicitation Rights Confirmation Terms</p>
       </div>
     </div>
@@ -5660,7 +5672,7 @@ function DivVztd27() {
 function SpanHUcap() {
   return (
     <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="span.HUcap">
-      <div className="[word-break:break-word] flex flex-col font-['Inter:Medium',sans-serif] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[#e5e6e9] text-[10.9px] tracking-[-0.24px] w-full">
+      <div className="[word-break:break-word] flex flex-col font-['Inter:Medium',sans-serif] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[#f6f6f8] text-[10.9px] tracking-[-0.24px] w-full">
         <p className="leading-[12px]" dir="auto">
           © 2026 ECOTIMES
         </p>
@@ -5672,7 +5684,7 @@ function SpanHUcap() {
 function DivYiFgv() {
   return (
     <div className="content-stretch flex flex-col gap-[12px] items-start relative shrink-0 w-full" data-name="div.YiFgv">
-      <div className="[word-break:break-word] flex flex-col font-['Inter:Medium',sans-serif] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[#e5e6e9] text-[10.7px] tracking-[-0.24px] w-full">
+      <div className="[word-break:break-word] flex flex-col font-['Inter:Medium',sans-serif] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[#f6f6f8] text-[10.7px] tracking-[-0.24px] w-full">
         <p className="leading-[12px]">All rights to Echo Times content are reserved, and the use and redistribution of its content with proper attribution are permitted under the Creative Commons Attribution 4.0 International License.</p>
       </div>
       <SpanHUcap />
@@ -5726,9 +5738,9 @@ function DivGerEc6() {
 
 function FooterPUpJ() {
   return (
-    <div className="bg-[#c93035] content-stretch flex h-[570px] items-start justify-center relative shrink-0 w-[390px]" data-name="footer.pUpJ">
+    <footer className="bg-[#c93035] content-stretch flex h-[570px] items-start justify-center relative shrink-0 w-[390px]" data-name="footer.pUpJ">
       <DivGerEc6 />
-    </div>
+    </footer>
   );
 }
 
@@ -5739,7 +5751,7 @@ export default function DivScrollSpyContainer() {
       <div className="bg-white content-stretch flex h-full w-[390px] shrink-0 flex-col items-center overflow-x-clip relative" data-name="div.ScrollSpy_container">
         <h1 className="sr-only">اکوتایمز | پایگاه خبری اقتصاد و فناوری</h1>
         <HeaderGroup />
-        <Group />
+        <main className="contents"><Group /></main>
       </div>
     );
   }
@@ -5747,6 +5759,7 @@ export default function DivScrollSpyContainer() {
     <div className="bg-white content-stretch flex h-full w-[390px] shrink-0 flex-col items-center overflow-x-clip relative" data-name="div.ScrollSpy_container">
       <h1 className="sr-only">اکوتایمز | پایگاه خبری اقتصاد و فناوری</h1>
       <HeaderGroup />
+      <main className="contents">
       <Group />
       <DivLiveVideoCard />
       <DivGerEc />
@@ -5759,6 +5772,7 @@ export default function DivScrollSpyContainer() {
       <DivGerEc4 />
       <Div6 />
       <DivGerEc5 />
+      </main>
       <FooterPUpJ />
     </div>
   );

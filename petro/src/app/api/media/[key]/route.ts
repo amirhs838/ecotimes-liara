@@ -17,6 +17,16 @@ export const dynamic = "force-dynamic";
 
 // Browser Accept check: serve WebP when supported (images only)
 const WEBP_ACCEPT = /image\/webp/;
+const IMAGE_WIDTHS = new Set([240, 420, 640, 800, 1200, 1600]);
+const IMAGE_INPUT_LIMIT = 8 * 1024 * 1024;
+const IMAGE_CACHE_LIMIT = 16 * 1024 * 1024;
+const IMAGE_CACHE_TTL = 60 * 60 * 1000;
+// Recheck that the media record still exists on a regular basis.
+const MEDIA_RECHECK_MS = 30_000;
+const MAX_IMAGE_JOBS = 2;
+const imageCache = new Map<string, { bytes: Buffer; expires: number; checkedAt: number }>();
+const imageJobs = new Map<string, Promise<Buffer | null>>();
+let cachedBytes = 0;
 
 // Public media serving.
 // - s3:    redirect to the CDN URL when the bucket is public, otherwise proxy
@@ -59,7 +69,8 @@ async function proxyS3Media(
         Bucket: s3Config().bucket,
         Key: key,
         ...(range ? { Range: range } : {}),
-      })
+      }),
+      { abortSignal: req.signal }
     );
     const headers: Record<string, string> = {
       "Content-Type": out.ContentType ?? mimeType,
@@ -71,6 +82,7 @@ async function proxyS3Media(
     if (out.ContentRange) headers["Content-Range"] = out.ContentRange;
     if (typeof out.ContentLength === "number")
       headers["Content-Length"] = String(out.ContentLength);
+    if (mimeType.startsWith("image/")) headers.Vary = "Accept";
     return new Response(out.Body as unknown as ReadableStream, {
       status: out.ContentRange ? 206 : 200,
       headers,
@@ -85,41 +97,81 @@ async function proxyS3Media(
   }
 }
 
-// Fetch a raster image from S3 and convert to WebP on the fly (sharp).
-// Falls back to the original if conversion fails — never breaks rendering.
-async function convertImageToWebP(
-  req: NextRequest,
-  key: string,
-  mimeType: string
-): Promise<Response> {
+async function encodeWebP(key: string, width: number): Promise<Buffer | null> {
+  const abortSignal = AbortSignal.timeout(8000);
   try {
     const out = await getS3Client().send(
-      new GetObjectCommand({ Bucket: s3Config().bucket, Key: key })
+      new GetObjectCommand({ Bucket: s3Config().bucket, Key: key }),
+      { abortSignal }
     );
+    const body = out.Body as Readable | undefined;
+    if (!body) return null;
+    if ((out.ContentLength ?? 0) > IMAGE_INPUT_LIMIT) {
+      body.destroy();
+      return null;
+    }
     const chunks: Buffer[] = [];
-    const body = out.Body as unknown as AsyncIterable<Uint8Array>;
-    for await (const chunk of body) chunks.push(Buffer.from(chunk));
+    let bytes = 0;
+    for await (const chunk of body) {
+      const buffer = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
+      bytes += buffer.length;
+      if (bytes > IMAGE_INPUT_LIMIT) {
+        body.destroy();
+        return null;
+      }
+      chunks.push(buffer);
+    }
     const original = Buffer.concat(chunks);
-
     const sharp = (await import("sharp")).default;
-    const webp = await sharp(original, { failOn: "none" })
-      .rotate()
-      .webp({ quality: 80 })
-      .toBuffer();
-
-    return new Response(new Uint8Array(webp), {
-      status: 200,
-      headers: {
-        "Content-Type": "image/webp",
-        "X-Content-Type-Options": "nosniff",
-        "Cache-Control": "public, max-age=31536000, immutable",
-        "Content-Length": String(webp.length),
-      },
-    });
-  } catch (e) {
-    // Fallback to original proxy on any conversion failure
-    return proxyS3Media(req, key, mimeType);
+    const image = sharp(original, { failOn: "none", limitInputPixels: 24_000_000, sequentialRead: true }).rotate();
+    if (width) image.resize({ width, withoutEnlargement: true });
+    return await image.webp({ quality: width ? 78 : 80 }).timeout({ seconds: 5 }).toBuffer();
+  } catch {
+    return null;
   }
+}
+
+function webpFor(key: string, width: number): Promise<Buffer | null> {
+  const id = `${key}:${width}`;
+  const cached = imageCache.get(id);
+  if (cached) {
+    imageCache.delete(id);
+    if (cached.expires > Date.now()) {
+      cached.checkedAt = Date.now();
+      imageCache.set(id, cached);
+      return Promise.resolve(cached.bytes);
+    }
+    cachedBytes -= cached.bytes.length;
+  }
+  const active = imageJobs.get(id);
+  if (active) return active;
+  // During bursts, stream the original instead of queueing more work in memory.
+  if (imageJobs.size >= MAX_IMAGE_JOBS) return Promise.resolve(null);
+  const job = encodeWebP(key, width).then((bytes) => {
+    if (bytes && bytes.length <= IMAGE_CACHE_LIMIT) {
+      for (const [oldKey, entry] of imageCache) {
+        if (cachedBytes + bytes.length <= IMAGE_CACHE_LIMIT) break;
+        imageCache.delete(oldKey);
+        cachedBytes -= entry.bytes.length;
+      }
+      const checkedAt = Date.now();
+      imageCache.set(id, { bytes, checkedAt, expires: checkedAt + IMAGE_CACHE_TTL });
+      cachedBytes += bytes.length;
+    }
+    return bytes;
+  }).finally(() => imageJobs.delete(id));
+  imageJobs.set(id, job);
+  return job;
+}
+
+function webpResponse(webp: Buffer) {
+  return new Response(new Uint8Array(webp), { headers: {
+    "Content-Type": "image/webp",
+    "X-Content-Type-Options": "nosniff",
+    "Cache-Control": "public, max-age=31536000, immutable",
+    "Content-Length": String(webp.length),
+    Vary: "Accept",
+  } });
 }
 
 export async function GET(
@@ -129,6 +181,14 @@ export async function GET(
   const { key } = await params;
   if (!MEDIA_KEY_REGEX.test(key)) {
     return new Response("Not found", { status: 404 });
+  }
+
+  const requestedWidth = Number(req.nextUrl.searchParams.get("w") ?? 0);
+  const width = IMAGE_WIDTHS.has(requestedWidth) ? requestedWidth : 0;
+  const wantsWebp = !req.headers.has("range") && (width !== 0 || WEBP_ACCEPT.test(req.headers.get("accept") ?? ""));
+  const cached = wantsWebp ? imageCache.get(`${key}:${width}`) : undefined;
+  if (cached && Date.now() < cached.expires && Date.now() - cached.checkedAt < MEDIA_RECHECK_MS) {
+    return webpResponse(cached.bytes);
   }
 
   const media = await db.media.findUnique({ where: { key } });
@@ -142,9 +202,12 @@ export async function GET(
       return proxyS3Media(req, key, media.mimeType);
     }
     // Image + browser supports WebP: proxy + convert on the fly
-    const accept = req.headers.get("accept") ?? "";
-    if (media.mimeType.startsWith("image/") && WEBP_ACCEPT.test(accept)) {
-      return convertImageToWebP(req, key, media.mimeType);
+    if (wantsWebp && media.mimeType.startsWith("image/")) {
+      const webp = await webpFor(key, width);
+      if (webp) return webpResponse(webp);
+      const original = await proxyS3Media(req, key, media.mimeType);
+      original.headers.set("Cache-Control", "no-store");
+      return original;
     }
     const base = s3PublicBase();
     if (base) {

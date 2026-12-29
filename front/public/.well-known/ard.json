@@ -1,0 +1,14 @@
+{
+  "specVersion": "1.0",
+  "host": { "displayName": "Eco Times", "identifier": "https://eco-times.ir" },
+  "entries": [
+    {
+      "identifier": "urn:air:eco-times.ir:news-rss",
+      "type": "application/rss+xml",
+      "url": "https://eco-times.ir/feed.xml",
+      "displayName": "خوراک RSS اکو تایمز",
+      "description": "خوراک عمومی RSS خبرهای تازهٔ منتشرشده در اکو تایمز همراه با عنوان، خلاصه و پیوند هر خبر.",
+      "representativeQueries": ["خوراک RSS اخبار اکو تایمز", "دریافت خبرهای اقتصادی فارسی در خبرخوان"]
+    }
+  ]
+}

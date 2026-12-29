@@ -49,7 +49,7 @@
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url("https://static.figma.com/font/Arimo_wght__1") format("woff2");
+  src: url("/fonts/Arimo-Bold.woff2") format("woff2");
 }
 
 @font-face {
@@ -57,7 +57,7 @@
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url("/fonts/Inter.ttf") format("truetype");
+  src: url("/fonts/Inter-Medium.woff2") format("woff2");
 }
 
 @font-face {
@@ -65,7 +65,7 @@
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url("/fonts/Inter.ttf") format("truetype");
+  src: url("/fonts/Inter-Bold.woff2") format("woff2");
 }
 
 @theme inline {

@@ -5,7 +5,17 @@ const HOME_CACHE_KEY = "ecotimes-home-v1";
 const HOME_MAX_AGE_MS = 120_000;
 const HOME_STALE_LIMIT_MS = 24 * 60 * 60 * 1000;
 
-let homeCache: HomeData | null = null;
+function readInitialHome(): HomeData | null {
+  try {
+    const node = document.getElementById("home-data");
+    return node?.textContent ? JSON.parse(node.textContent) as HomeData : null;
+  } catch {
+    return null;
+  }
+}
+
+let homeCache = readInitialHome();
+let lastHomeFetch = homeCache ? Date.now() : 0;
 let homeFailed = false;
 let homeListeners = new Set<(data: HomeData | null) => void>();
 let failListeners = new Set<(failed: boolean) => void>();
@@ -37,6 +47,7 @@ async function refreshHome(): Promise<void> {
     try {
       const payload = await fetchHomeData();
       homeCache = payload;
+      lastHomeFetch = Date.now();
       notifyFailed(false);
       try {
         localStorage.setItem(HOME_CACHE_KEY, JSON.stringify({ at: Date.now(), data: payload }));
@@ -67,7 +78,7 @@ export function useHomeData(): HomeData | null {
     }
     // Singleton refresh — first mounter triggers fetch, rest just subscribe
     if (homeTimer === null) {
-      refreshHome();
+      if (Date.now() - lastHomeFetch >= 90_000) refreshHome();
       homeTimer = setInterval(refreshHome, 90_000);
     }
     return () => {
@@ -102,6 +113,7 @@ const MARKET_MAX_AGE_MS = 20_000;
 let marketCache: MarketItem[] | null = null;
 let marketListeners = new Set<(items: MarketItem[] | null) => void>();
 let marketTimer: ReturnType<typeof setInterval> | null = null;
+let stopMarketStartup: (() => void) | null = null;
 
 function readMarketCache(): MarketItem[] | null {
   try {
@@ -134,12 +146,22 @@ export function useMarket(): MarketItem[] | null {
   useEffect(() => {
     marketListeners.add(setItems);
     if (marketTimer === null) {
-      loadMarket();
+      // Fetch live prices once the document has finished its initial loading.
+      let timeout: ReturnType<typeof setTimeout> | undefined;
+      const start = () => { timeout = setTimeout(loadMarket, 500); };
+      if (document.readyState === "complete") start();
+      else window.addEventListener("load", start, { once: true });
+      stopMarketStartup = () => {
+        window.removeEventListener("load", start);
+        clearTimeout(timeout);
+      };
       marketTimer = setInterval(loadMarket, MARKET_INTERVAL_MS);
     }
     return () => {
       marketListeners.delete(setItems);
       if (marketListeners.size === 0 && marketTimer !== null) {
+        stopMarketStartup?.();
+        stopMarketStartup = null;
         clearInterval(marketTimer);
         marketTimer = null;
       }

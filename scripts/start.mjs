@@ -1,10 +1,12 @@
 import { spawn } from "node:child_process";
-import { createReadStream, existsSync, statSync } from "node:fs";
+import { createReadStream, existsSync, readFileSync, statSync } from "node:fs";
 import { createServer } from "node:http";
 import { createGzip } from "node:zlib";
 import { dirname, extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
+import { pipeline } from "node:stream";
 import { proxyRequest } from "./proxy.mjs";
+import { createHomeDocument } from "./home-document.mjs";
 
 // Production launcher:
 //   - backend (Next.js API/admin/articles) on :3001
@@ -39,6 +41,8 @@ const PROXY_EXACT = new Set([
   "/sitemap.xml",
   "/robots.txt",
   "/feed.xml",
+  "/about",
+  "/eco-times",
   "/manifest.json",
   "/og-default.png",
   "/icon.png",
@@ -89,6 +93,11 @@ function serveStatic(req, res) {
     return;
   }
   if (!existsSync(filePath) || statSync(filePath).isDirectory()) {
+    if (url.pathname.startsWith("/.well-known/")) {
+      res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
+      res.end("Not found");
+      return;
+    }
     filePath = join(distDir, "index.html");
   }
   const type = MIME[extname(filePath).toLowerCase()] ?? "application/octet-stream";
@@ -100,6 +109,10 @@ function serveStatic(req, res) {
   // gzip text responses (HTML/CSS/JS/JSON/XML/SVG) to cut transfer size
   const compressible = /text\/|application\/json|application\/xml|application\/javascript|image\/svg/.test(type);
   const acceptGzip = /\bgzip\b/.test(req.headers["accept-encoding"] || "");
+  if (req.method === "HEAD") {
+    res.writeHead(200, { "Content-Type": type, "Cache-Control": cache }).end();
+    return;
+  }
   if (compressible && acceptGzip) {
     res.writeHead(200, {
       "Content-Type": type,
@@ -107,11 +120,11 @@ function serveStatic(req, res) {
       "Content-Encoding": "gzip",
       "Vary": "Accept-Encoding",
     });
-    createReadStream(filePath).pipe(createGzip()).pipe(res);
+    pipeline(createReadStream(filePath), createGzip(), res, () => {});
     return;
   }
   res.writeHead(200, { "Content-Type": type, "Cache-Control": cache });
-  createReadStream(filePath).pipe(res);
+  pipeline(createReadStream(filePath), res, () => {});
 }
 
 if (!existsSync(join(distDir, "index.html"))) {
@@ -119,9 +132,28 @@ if (!existsSync(join(distDir, "index.html"))) {
   process.exit(1);
 }
 
-createServer((req, res) => {
+const readHomeDocument = createHomeDocument(backend, readFileSync(join(distDir, "index.html"), "utf8"));
+
+createServer(async (req, res) => {
   const pathname = (req.url ?? "/").split("?")[0];
   if (shouldProxy(pathname)) return proxyRequest(req, res, backend);
+  if (pathname === "/" && (req.method === "GET" || req.method === "HEAD")) {
+    const html = await readHomeDocument();
+    if (res.destroyed) return;
+    const headers = { "Content-Type": MIME[".html"], "Cache-Control": "no-cache", Vary: "Accept-Encoding" };
+    if (req.method === "HEAD") {
+      res.writeHead(200, headers).end();
+    } else if (/\bgzip\b/.test(req.headers["accept-encoding"] || "")) {
+      const gzip = createGzip();
+      res.writeHead(200, { ...headers, "Content-Encoding": "gzip" });
+      res.once("close", () => gzip.destroy());
+      gzip.pipe(res);
+      gzip.end(html);
+    } else {
+      res.writeHead(200, headers).end(html);
+    }
+    return;
+  }
   return serveStatic(req, res);
 }).listen(port, "0.0.0.0", () => {
   console.log(`[front] serving front/dist on http://localhost:${port} (proxy -> ${backend.origin})`);
